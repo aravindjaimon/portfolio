@@ -1,6 +1,7 @@
+import { Mark } from "@/components/mark";
 import { ImageResponse } from "next/og";
 import { personalInfo } from "@/lib/data";
-import { archivoFonts } from "./fonts/archivo";
+import { geistFonts } from "./fonts/geist";
 
 export const alt = "Aravind Jaimon, Senior Software Engineer at RaftLabs.";
 export const size = { width: 1200, height: 630 };
@@ -17,26 +18,15 @@ export default async function Image() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: 64,
-        background: "#faf9f3",
-        color: "#18392f",
-        fontFamily: "Archivo Black",
+        background: "#ffffff",
+        color: "#101524",
+        fontFamily: "Geist",
+        fontWeight: 600,
         position: "relative",
       }}
     >
-      <div
-        style={{
-          position: "absolute",
-          top: 35,
-          right: -90,
-          width: 560,
-          height: 560,
-          borderRadius: "50%",
-          background: "#ff995e",
-        }}
-      />
-      <div style={{ display: "flex", fontSize: 34 }}>
-        Full-stack TypeScript · Kerala, India
-      </div>
+      <Mark size={122} color="#254fff" />
+      <div style={{ display: "flex", fontSize: 34 }}>Kerala, India</div>
       <div
         style={{
           display: "flex",
@@ -49,9 +39,9 @@ export default async function Image() {
         {personalInfo.name}
       </div>
       <div style={{ display: "flex", fontSize: 34 }}>
-        {`${personalInfo.title}, RaftLabs`}
+        {`${personalInfo.title} & Tech Lead`}
       </div>
     </div>,
-    { ...size, fonts: await archivoFonts() }
+    { ...size, fonts: await geistFonts() }
   );
 }

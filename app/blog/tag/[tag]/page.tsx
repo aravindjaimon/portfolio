@@ -54,9 +54,9 @@ export default async function TagPage({ params }: TagPageProps) {
   return (
     <main id="main-content" className="min-h-screen">
       <header>
-        <div className="px-[var(--pad)] pt-32 md:pt-40 pb-12">
-          <h1 className="display text-[clamp(2rem,10vw,7rem)] mb-6">
-            Tagged {properTag}
+        <div className="px-[var(--pad)] pt-12 md:pt-20 pb-4">
+          <h1 className="display text-[clamp(2rem,6vw,5.25rem)] mb-6">
+            {properTag} articles
           </h1>
           <p className="text-muted-foreground text-lg font-mono">
             {posts.length} article{posts.length !== 1 ? "s" : ""}
@@ -67,9 +67,9 @@ export default async function TagPage({ params }: TagPageProps) {
       <div className="px-[var(--pad)] py-12 sm:py-16">
         {/* Posts Grid */}
         {posts.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 gap-8">
             {posts.map((post) => (
-              <BlogCard key={post.slug} post={post} />
+              <BlogCard key={post.slug} post={post} featured />
             ))}
           </div>
         ) : (

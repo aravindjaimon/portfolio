@@ -126,7 +126,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <main id="main-content" className="min-h-screen pt-24 md:pt-28">
+      <main id="main-content" className="min-h-screen">
         {/* Blog Header */}
         <BlogHeader post={post} />
 

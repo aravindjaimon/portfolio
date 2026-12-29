@@ -1,0 +1,249 @@
+.journey {
+  position: relative;
+}
+.trail svg {
+  color: var(--color-primary);
+  width: 100%;
+  margin-top: 2rem;
+  max-height: 45svh;
+}
+.journey ol {
+  position: relative;
+  padding-left: 2rem;
+}
+.journey ol:before {
+  content: "";
+  position: absolute;
+  inset: 1rem auto 0 0.4rem;
+  width: 2px;
+  background: linear-gradient(var(--color-border) 85%, transparent);
+}
+.journey li {
+  position: relative;
+  padding-bottom: clamp(3rem, 9vh, 6rem);
+}
+.journey li:last-child {
+  padding-bottom: 0;
+}
+.journey li:before {
+  content: "";
+  position: absolute;
+  left: -2rem;
+  top: 0.45rem;
+  width: calc(0.8rem + 2px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-border);
+  outline: 4px solid white;
+}
+.journey li span {
+  font-size: 1rem;
+  font-weight: 550;
+  color: var(--color-muted-foreground);
+}
+.journey h3 {
+  margin-block: 0.5rem;
+  font-size: clamp(1.4rem, 2.1vw, 1.75rem);
+}
+.journey strong {
+  font-weight: 550;
+}
+.journey li p {
+  margin-top: 0.75rem;
+  color: var(--color-muted-foreground);
+  max-width: 29em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(main.home) {
+    scroll-behavior: smooth;
+  }
+
+  .journey li:before,
+  .journey li span {
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      box-shadow 0.3s;
+  }
+  .journey li[data-current] span {
+    color: var(--color-primary);
+  }
+  .journey li[data-current]:before {
+    background: var(--color-primary);
+    box-shadow: 0 0 0 9px #e5ebff;
+  }
+  .ink path:last-child {
+    stroke-dasharray: 1;
+    animation: draw-orbit 1.2s cubic-bezier(0.3, 0, 0.2, 1) both;
+  }
+  .ink path:first-child {
+    animation: sparks 0.42s 1s ease-out both;
+    transform-origin: 80px 94px;
+  }
+  .dot-fill circle {
+    transition:
+      cx 0.85s cubic-bezier(0.22, 0.7, 0.12, 1),
+      cy 0.85s cubic-bezier(0.22, 0.7, 0.12, 1),
+      r 0.65s,
+      fill 0.65s;
+  }
+  @media (min-height: 500px) {
+    .trail {
+      position: sticky;
+      top: 20svh;
+    }
+    @media (max-width: 760px) {
+      .trail {
+        top: 0;
+        z-index: 1;
+        padding-block: 1rem;
+        background: white;
+        box-shadow: 0 1.25rem 1rem -0.6rem white;
+      }
+      .trail svg {
+        margin-top: 0.5rem;
+        max-height: 22svh;
+      }
+      .journey li {
+        scroll-margin-top: calc(22svh + 6rem);
+      }
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .portrait {
+      view-timeline-name: --portrait;
+    }
+    .contours {
+      animation: drift linear both;
+      animation-timeline: --portrait;
+      animation-range: cover;
+    }
+    .photo img {
+      animation: climb linear both;
+      animation-timeline: --portrait;
+      animation-range: exit;
+    }
+    .preview {
+      view-timeline-name: --preview;
+    }
+    .dashboard,
+    .screen {
+      animation: unfold ease-out backwards;
+      animation-timeline: --preview;
+      animation-range: entry 0% entry 98%;
+    }
+    .screen {
+      --turn: 7deg;
+    }
+    .bars i {
+      transform-origin: bottom;
+      animation: grow-bars ease-out both;
+      animation-timeline: --preview;
+      animation-range: entry 30% entry 95%;
+    }
+    .receipt,
+    .screen .item,
+    .screen .total {
+      animation: arrive ease-out backwards;
+      animation-timeline: --preview;
+      animation-range: entry 24% entry 64%;
+    }
+    .screen .item:nth-child(3) {
+      animation-range: entry 34% entry 74%;
+    }
+    .screen .item:nth-child(4) {
+      animation-range: entry 44% entry 84%;
+    }
+    .receipt,
+    .screen .total {
+      animation-range: entry 58% entry 98%;
+    }
+    .results .comparisons > *,
+    .raftstack img,
+    .steps p,
+    .contact,
+    .case-facts,
+    .case-body article > h2,
+    .case-next,
+    main article.card {
+      animation: rise ease-out backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+    .case-body article > h2 {
+      animation-range: entry 0% entry 100%;
+    }
+    main:has(article.max-w-none):before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 50;
+      height: 3px;
+      background: var(--color-primary);
+      transform-origin: left;
+      animation: read linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes draw-orbit {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sparks {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes drift {
+  from {
+    translate: -3% 8%;
+  }
+  to {
+    translate: 3% -8%;
+  }
+}
+@keyframes climb {
+  to {
+    translate: 0 8%;
+  }
+}
+@keyframes unfold {
+  from {
+    translate: 0 17%;
+    rotate: var(--turn, -7deg);
+  }
+}
+@keyframes grow-bars {
+  from {
+    scale: 1 0.08;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 28%;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0.55;
+    translate: 0 28px;
+  }
+}
+@keyframes read {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}

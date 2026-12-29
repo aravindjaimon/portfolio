@@ -4,7 +4,9 @@ import { BlogGrid } from "@/components/blog/BlogGrid";
 import { getPublishedPosts, getFeaturedPosts, getAllTags } from "@/lib/blog";
 
 export const metadata: Metadata = {
-  title: "Blog | Aravind Jaimon",
+  title: "Engineering notes | Aravind Jaimon",
+  alternates: { canonical: "/blog" },
+  openGraph: { title: "Engineering notes | Aravind Jaimon", url: "/blog" },
   description:
     "Things I've built, and what I'd do differently. By Aravind Jaimon.",
 };
@@ -17,10 +19,10 @@ export default function BlogPage() {
   return (
     <main id="main-content" className="min-h-screen">
       <header>
-        <div className="px-[var(--pad)] pt-32 md:pt-40 pb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+        <div className="px-[var(--pad)] pt-12 md:pt-20 pb-4 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
           <div>
-            <h1 className="display text-[clamp(2rem,10vw,7rem)] mb-6">
-              Notes from production
+            <h1 className="display text-[clamp(2rem,6vw,5.25rem)] mb-6">
+              Engineering notes
             </h1>
             <p className="text-muted-foreground text-lg md:text-xl max-w-2xl leading-relaxed">
               Things I&apos;ve built, and what I&apos;d do differently.

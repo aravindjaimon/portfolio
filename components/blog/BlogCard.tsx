@@ -18,7 +18,7 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
       }`}
     >
       <div
-        className={`relative aspect-video overflow-hidden border-b ${featured ? "md:md:aspect-auto" : ""}`}
+        className={`relative aspect-video overflow-hidden border-b ${featured ? "md:aspect-auto" : ""}`}
       >
         <Image
           src={post.coverImage}
@@ -42,7 +42,7 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
         </div>
 
         <h2
-          className={`font-bold tracking-tight leading-tight ${
+          className={`display leading-tight ${
             featured
               ? "text-2xl sm:text-3xl md:text-4xl"
               : "text-xl sm:text-2xl"

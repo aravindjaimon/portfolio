@@ -1,6 +1,7 @@
+import { PayoutPreview, CheckoutPreview } from "./previews";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { skillGroups, type Project } from "@/lib/data";
 import WorkDisclosure from "./work-disclosure";
 import ReferralDemo from "./referral-demo";
@@ -18,50 +19,68 @@ const Work = ({ projects }: { projects: Project[] }) => {
         {payments && (
           <article className="story payments">
             <Link href={`/projects/${payments.slug}`}>
-              <h3 id={`work-${payments.slug}`}>{payments.title}</h3>
+              <PayoutPreview />
+              <h3 id={`work-${payments.slug}`}>
+                {payments.title}
+                <ArrowUpRight />
+              </h3>
               <p>{payments.summary}</p>
               <small>TypeScript · AWS Lambda · PostgreSQL</small>
             </Link>
-            <ReferralDemo question={payments.headline} />
+          </article>
+        )}
+        {checkout && (
+          <article className="story checkout">
+            <Link href={`/projects/${checkout.slug}`}>
+              <CheckoutPreview />
+              <h3 id={`work-${checkout.slug}`}>
+                {checkout.title}
+                <ArrowUpRight />
+              </h3>
+              <p>{checkout.summary}</p>
+              <small>React · Rust · SQLite</small>
+            </Link>
           </article>
         )}
       </div>
-      {checkout && (
-        <article className="story checkout">
-          <Link href={`/projects/${checkout.slug}`}>
-            <h3 id={`work-${checkout.slug}`}>{checkout.title}</h3>
-            <p>{checkout.summary}</p>
-            <small>React · Rust · SQLite</small>
-          </Link>
-          {/* Bounds from the desktop-retail-management case study. */}
-          <table>
-            <caption>
-              On older machines the app could use more than 800 MB of memory and
-              sometimes crash.
-            </caption>
-            <thead>
-              <tr>
-                <td />
-                <th scope="col">Before</th>
-                <th scope="col">After</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Sync time</th>
-                <td>&gt;5 min</td>
-                <td>&lt;10 sec</td>
-              </tr>
-              <tr>
-                <th scope="row">Memory</th>
-                <td>&gt;800 MB</td>
-                <td>&lt;100 MB</td>
-              </tr>
-            </tbody>
-          </table>
-        </article>
-      )}
-      <article className="story raftstack">
+      <p className="preview-note">Interface illustrations use sample data.</p>
+      <section className="results">
+        <h2>Engineering decisions</h2>
+        <div className="comparisons">
+          {payments && <ReferralDemo question={payments.headline} />}
+          <div className="checkout">
+            <h3>How fast can a till sync?</h3>
+            <p>We rebuilt the desktop app in Rust and Tauri.</p>
+            {/* Bounds from the desktop-retail-management case study. */}
+            <table>
+              <caption>
+                On older machines the app could use more than 800 MB of memory
+                and sometimes crash.
+              </caption>
+              <thead>
+                <tr>
+                  <td />
+                  <th scope="col">Before</th>
+                  <th scope="col">After</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Sync time</th>
+                  <td>&gt;5 min</td>
+                  <td>&lt;10 sec</td>
+                </tr>
+                <tr>
+                  <th scope="row">Memory</th>
+                  <td>&gt;800 MB</td>
+                  <td>&lt;100 MB</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section className="story raftstack">
         <Link href="/blog/building-raftstack-cli">
           <div>
             <h3 id="raftstack-title">RaftStack CLI</h3>
@@ -80,7 +99,7 @@ const Work = ({ projects }: { projects: Project[] }) => {
             sizes="(max-width: 760px) 180vw, (max-width: 1272px) 88vw, 1120px"
           />
         </Link>
-      </article>
+      </section>
       <WorkDisclosure name="projects">
         <summary id="others-title">
           More projects <ChevronDown size={19} />
