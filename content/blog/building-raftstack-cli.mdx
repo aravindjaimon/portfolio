@@ -1,6 +1,6 @@
 ---
-title: "Building RaftStack: How a CLI Transformed Our Development Workflow"
-description: "Why I spent a week building an NPM CLI tool that reduced our project setup time from 2-3 days to 20 seconds, and how it enforces code quality across 30+ engineers."
+title: "Why I spent a week building RaftStack"
+description: "Setting up a project at RaftLabs took two or three days. I built a command-line tool that does it in 20 seconds, and it ended up changing how all of us write code."
 publishedAt: 2026-01-22
 updatedAt: 2026-02-03
 coverImage: /images/blog/raftstack-cover.png
@@ -15,59 +15,33 @@ featured: true
 difficulty: intermediate
 ---
 
-_**Update (February 2026):** This post has been updated to reflect major features added in v1.10+, including TDD enforcement, Claude Code AI integration with 7 domain-specific skills, and the planning protocol framework._
+_Updated February 2026 to cover v1.10: test enforcement, the Claude Code skills and the planning protocol._
 
----
+Every new project at RaftLabs used to start with two or three days of copying config files around. In January 2026 I shipped [RaftStack](https://www.npmjs.com/package/@raftlabs/raftstack), an npm command-line tool that does it in about 20 seconds. All 30+ engineers here use it now.
 
-In January 2026 I shipped something that had been brewing in my mind for months: [RaftStack](https://www.npmjs.com/package/@raftlabs/raftstack), an NPM CLI tool that standardizes how we initialize and maintain TypeScript projects at RaftLabs. What started as an idea to improve our development workflow turned into a full development framework that's now adopted by all 30+ engineers in our organization.
+I'd had the idea for months. When I pitched it, RaftLabs gave me a full week to work on nothing else, which is rare, and I'm grateful for it.
 
-Here's the story of why I built it, what problems it solves, and how 20 seconds of setup time now saves us days of repetitive work.
+## What was going wrong
 
-## Why RaftLabs Encouraged This
+We build products for clients. Some are MVPs that ship in a month, some run for six months or more, and several are always going at once. As we grew to thirty engineers, every project ended up with its own way of doing things.
 
-One thing I love about working at RaftLabs is the culture of continuous improvement. When I pitched the idea of building internal tooling to standardize our workflows, leadership didn't just approve it—they gave me a full week to focus on nothing else. That kind of investment in developer experience is rare, and it's why projects like RaftStack can go from idea to organization-wide adoption so quickly.
+One repo used two spaces, another used four. Some had strict TypeScript, some didn't. Commit messages went from lovely Conventional Commits to whatever someone typed during crunch time. The newer repos had Git hooks, and the older ones and the quick prototypes mostly didn't. None of this was about skill. We'd just never written it down in a way a computer could check.
 
-RaftLabs has always delivered quality products to clients. But as we scaled from a small team to 30+ engineers, we recognized an opportunity: what if we could make excellence the _default_ rather than something each team had to figure out independently?
+### AI made it more urgent
 
-## The Challenge: Scaling Engineering Excellence
+We use AI coding tools every day and I like them. But they copy whatever is already in your codebase, good or bad, and they do it fast. Without some guardrails you get bigger files, looser types and pull requests nobody wants to review.
 
-RaftLabs is a service-based company that builds products for clients—sometimes MVPs that ship in a month, sometimes enterprise projects that span six months or more. We're proud of the diverse, challenging work we take on. At any given time, multiple projects run in parallel, each with its own technical requirements and timelines.
+If you're going to write code faster, the checks have to keep up.
 
-As we grew, we noticed a pattern common to many scaling engineering teams: without explicit standards, each project evolved its own conventions.
+### The setup itself
 
-### Repository Drift
+The most obvious waste was the first few days of a project:
 
-Different projects had developed different practices. One used 4-space indentation, another used 2. Some had strict TypeScript configurations, others were more relaxed. Commit messages varied from beautifully formatted Conventional Commits to quick notes during crunch time.
-
-Some projects had well-organized Git hooks that validated commits and ran linting. Others—especially older ones or quick prototypes—didn't have these guardrails yet. None of this was due to lack of skill; our engineers are excellent. It was simply a coordination problem that every growing team faces.
-
-### The AI Tooling Opportunity
-
-Here's an industry-wide observation: AI-assisted coding tools dramatically increase development speed, but they also amplify whatever patterns exist in your codebase—good or bad. Across the industry, teams have noticed that without guardrails, AI-generated code can lead to:
-
-- Larger files that could benefit from better separation of concerns
-- Relaxed type safety when strict typing would catch bugs earlier
-- Bigger pull requests that take longer to review thoroughly
-
-This isn't a criticism of AI tools—we love them and use them daily. It's recognition that _any_ tool that increases output velocity needs corresponding quality gates. The faster you can write code, the more important it becomes to have automated checks ensuring that code meets your standards.
-
-### The Setup Time Sink
-
-The most tangible problem was project initialization. Our engineers—skilled as they are—were spending valuable time on repetitive setup work:
-
-1. Initialize a repo (Turborepo, NX, or similar)
-2. Search through previous projects for proven configurations
-3. Copy and adapt Husky hooks, Prettier config, ESLint rules
-4. Debug integration issues when configs from different sources clashed
-5. Document the setup for the team
-
-This process could take **2-3 days** of an engineer's time—time better spent solving actual client problems.
-
-We had talented people doing repetitive work. That's the kind of inefficiency that begs for automation.
-
-### The Developer Workflow: Before vs After
-
-Here's what this problem looked like in practice:
+1. Create the repo, with Turborepo, NX or something similar
+2. Dig through old projects for configs that worked
+3. Copy over the Husky hooks, Prettier config and ESLint rules
+4. Work out why they don't get along
+5. Write it all up for the team
 
 ```mermaid
 flowchart LR
@@ -87,34 +61,27 @@ flowchart LR
     Before -.->|"Replaced by"| After
 ```
 
-## The Solution: One Command to Rule Them All
+## One command
 
-With full support from leadership, I set out to solve this properly. Not with documentation alone (though we have that too), not with templates (they drift over time), but with a CLI that makes best practices the path of least resistance.
+Documentation wasn't enough on its own, and templates drift. I wanted the good setup to also be the lazy one.
 
 ```bash
 pnpm dlx @raftlabs/raftstack init
 ```
 
-That's it. Run this command in any TypeScript repository, answer a few questions, and in about 20 seconds, your project has:
+Run that in a TypeScript repo, answer a few questions, and you get:
 
-- **Git Hooks** (Husky) for pre-commit, commit-msg, and pre-push validation
-- **Commit Standards** (Commitlint + cz-git) with an interactive commit wizard
-- **Code Formatting** (Prettier + lint-staged) that runs on every commit
-- **Branch Naming Rules** validated on every push
-- **GitHub Integration**: PR templates, CI workflows, CODEOWNERS
-- **AI Code Review** configuration (CodeRabbit or GitHub Copilot)
-- **Contributing Guidelines** and quick reference documentation
+- Husky hooks for pre-commit, commit messages and pre-push
+- Commitlint and cz-git, with a wizard that helps you write the commit
+- Prettier and lint-staged, run on every commit
+- Branch name checks on every push
+- PR templates, CI workflows and CODEOWNERS for GitHub
+- Config for AI code review, with CodeRabbit or GitHub Copilot
+- A contributing guide and a quick reference
 
-### Smart Detection, Zero Configuration
+### It works out what you have
 
-RaftStack automatically detects your project structure:
-
-- NX workspace? Detected.
-- Turborepo? Detected.
-- pnpm workspace? Detected.
-- Single package? Detected.
-
-It also figures out your package manager (npm, pnpm, or Yarn) and adapts all generated scripts accordingly. No manual configuration needed.
+RaftStack checks whether it's in an NX workspace, a Turborepo, a pnpm workspace or a single package. It also spots whether you use npm, pnpm or Yarn, and writes the scripts to match.
 
 ```mermaid
 flowchart TD
@@ -142,9 +109,9 @@ flowchart TD
     style PM3 fill:#3b82f6
 ```
 
-### The Interactive Wizard
+### Then it asks
 
-Instead of making assumptions, the CLI asks you what you need:
+I didn't want it guessing about the rest, so it asks:
 
 ```
 ? Select your project type: (auto-detected: Turborepo)
@@ -153,11 +120,7 @@ Instead of making assumptions, the CLI asks you what you need:
 ? Set up CODEOWNERS for automatic reviewer assignment?
 ```
 
-Based on your answers, it generates exactly what you need—nothing more, nothing less.
-
-## What Gets Created
-
-After running the CLI, your project gains this structure:
+## What you end up with
 
 ```
 your-project/
@@ -193,15 +156,13 @@ your-project/
 └── CONTRIBUTING.md
 ```
 
-Every file is generated with sensible defaults that work together out of the box.
+## What it stops you doing
 
-## Enforcing Quality Through Constraints
+The files are useful, but I think the things it blocks matter more.
 
-The real power isn't in what the CLI creates—it's in what it _prevents_.
+### Vague commits
 
-### Commit Message Validation
-
-Every commit must follow the Conventional Commits format:
+Commits have to follow the Conventional Commits format:
 
 ```bash
 # This works
@@ -211,11 +172,9 @@ git commit -m "feat(auth): add social login support"
 git commit -m "fixed the thing"
 ```
 
-No more cryptic commit history. Every commit clearly states what changed and why.
+### Badly named branches
 
-### Branch Name Validation
-
-Push attempts are blocked unless your branch follows the naming convention:
+A push is rejected if the branch name doesn't follow the pattern:
 
 ```bash
 # This works
@@ -225,13 +184,11 @@ git push origin feature/user-authentication
 git push origin my-branch
 ```
 
-Protected branches (`main`, `develop`, `staging`, `production`) can't be pushed to directly—all changes must go through pull requests.
+You also can't push straight to `main`, `develop`, `staging` or `production`. Those changes go through a pull request.
 
-### Pre-commit Quality Gates
+### Arguments about formatting
 
-Before any commit succeeds, lint-staged runs Prettier on your staged files. Inconsistent formatting? Fixed automatically. No debates about code style in PRs.
-
-Here's the complete quality gate pipeline:
+Prettier fixes your staged files before the commit goes through, so nobody has to bring it up in review. This is the whole pipeline:
 
 ```mermaid
 flowchart TD
@@ -265,15 +222,11 @@ flowchart TD
     style PP7 fill:#10b981
 ```
 
-## The TDD Revolution
+## You can't push without tests
 
-The most impactful addition to RaftStack came in v1.10: **TDD enforcement at the Git level**.
+This came in v1.10, and it has made the biggest difference.
 
-### You Can't Push Broken Code Anymore
-
-Here's the problem we noticed: with AI-assisted development accelerating code production, it became easy to push code without running tests. Fast development is great, but not if it means broken tests accumulate in your main branch.
-
-The solution? Make it impossible:
+With AI tools helping, it had become very easy to write a lot of code and push it without running the tests. So now Git won't let you.
 
 ```mermaid
 sequenceDiagram
@@ -304,44 +257,37 @@ sequenceDiagram
     end
 ```
 
-### The 80% Coverage Rule
+### The 80% rule
 
-Every push attempt now runs your full test suite. If coverage drops below 80%, the push is blocked with a clear message:
+Every push runs the full test suite. If coverage is under 80%, the push is blocked and you're told why:
 
 ```bash
 ❌ Test coverage is below 80% (current: 72%)
 Cannot push until coverage improves.
 ```
 
-This isn't about being strict for the sake of it—it's about maintaining confidence in your codebase. When coverage drops, it's a signal that code was added without thinking through edge cases.
+80% isn't a magic number. But when coverage drops, it usually means someone added code without thinking about the edge cases, and I'd rather find that out before the review.
 
-### Enforcing Test-First Development
+### Tests first
 
-The pre-push hook enforces what we call the "TDD Checklist":
+We ask for four things:
 
-1. ✅ Tests exist for the feature/fix
-2. ✅ Tests fail before implementation (proves they test something real)
-3. ✅ Tests pass after implementation
-4. ✅ Coverage stays above 80%
+1. There are tests for the feature or the fix
+2. They fail before you write the code, which proves they test something
+3. They pass afterwards
+4. Coverage stays above 80%
 
-This workflow is now automatic. You literally can't skip it, because Git won't let you push.
+Nobody has complained. Nobody wants to push broken code. They forget to run the tests, and now Git remembers for them. It also changes the order you work in: if you can't push without tests, writing them first is less work than scrambling to add them at the end.
 
-### TDD Impact
+The numbers are in [the impact](#the-impact) below.
 
-Since adding TDD enforcement, bug detection has shifted left—issues are caught before code review, not in production. The numbers are in [The Impact](#the-impact) below.
-- **Confidence** in refactoring—comprehensive tests act as safety nets
+## Teaching Claude Code our standards
 
-The best part? Developers aren't complaining. They're relieved. Nobody _wants_ to push broken code; they just forget to run tests sometimes. Now Git reminds them.
+The other big addition is for Claude Code, Anthropic's command-line coding tool.
 
-> **💡 Key Insight**: The 80% coverage rule isn't about hitting a number—it's about enforcing a mindset. When you can't push without tests, you start writing tests _first_ because that's faster than writing code and then scrambling to add tests later. The constraint creates the habit.
+### Seven skills
 
-## AI-First Development with Claude Code
-
-The second major evolution of RaftStack is its deep integration with Claude Code, Anthropic's official CLI for AI-assisted development.
-
-### The Seven Skills
-
-When you run `raftstack init`, it bundles **7 domain-specific AI skills** that give Claude Code deep knowledge of RaftLabs coding standards:
+`raftstack init` installs seven skills, each covering part of how we write code:
 
 ```mermaid
 flowchart TB
@@ -376,27 +322,9 @@ flowchart TB
     style Output fill:#10b981
 ```
 
-### How Skills Work
+Claude Code loads the ones it needs. If you're writing a React component, `react.md` tells it about React 19 conventions (no more `React.FC`), when to use server or client components, how we split components up, and performance. If you're writing a Lambda function, `backend.md` covers our service layers, error handling and Zod validation at the edges of the API.
 
-Think of skills as "expert knowledge modules" that Claude Code automatically loads when relevant. For example:
-
-**When writing a React component**, the `react.md` skill activates, reminding Claude about:
-- React 19+ patterns (no more `React.FC`)
-- SOLID principles for component design
-- When to use Server vs Client components
-- Performance optimization strategies
-
-**When writing a Lambda function**, the `backend.md` skill enforces:
-- Clean architecture patterns
-- Proper error handling for serverless
-- Zod validation at API boundaries
-- Service layer separation
-
-These aren't just guidelines—they're active constraints that Claude Code follows during code generation.
-
-#### Before vs After: React Component Generation
-
-**Without RaftStack skills:**
+Here's the same component without the skills:
 
 ```tsx
 // Generic AI-generated component
@@ -415,7 +343,7 @@ const UserCard: React.FC<{ user: any }> = ({ user }) => {
 };
 ```
 
-**With RaftStack skills:**
+And with them:
 
 ```tsx
 // RaftLabs-standard component
@@ -439,151 +367,106 @@ export function UserCard({ user, onSelect }: UserCardProps) {
 }
 ```
 
-The difference? The skill enforces:
-- No `React.FC` (React 19+ convention)
-- Strict typing (no `any`)
-- Single responsibility (selection logic extracted to hook)
-- Semantic HTML (`button` not `div` for clickable elements)
+There's no `React.FC` and no `any`. The selection logic moved into its own hook, and the clickable thing is a `button` and not a `div`.
 
-### The Planning Protocol
+### Plan first, then code
 
-Perhaps the most powerful workflow is the **planning protocol**, enforced through the `/shape` command and `_planning-protocol` skill:
+Claude will happily start writing before it understands your codebase. The planning protocol stops that. Before any feature code, it has to:
 
-**Before writing any feature code**, Claude Code must:
+1. Ask questions until the requirements are clear
+2. Look for similar code in the repo
+3. Write a step-by-step plan
+4. Get your approval
+5. Build it, checking in along the way
 
-1. **Understand the problem** - Clarify requirements through questions
-2. **Explore existing patterns** - Search the codebase for similar implementations
-3. **Design the solution** - Create a step-by-step implementation plan
-4. **Get approval** - Present the plan to you for sign-off
-5. **Execute with checkpoints** - Implement with regular verification
+AI tools are very good at writing code and bad at deciding what to write. I'd rather do the deciding.
 
-This prevents the "AI hallucination" problem where Claude starts writing code before understanding your codebase. It forces deliberate planning before implementation.
+### Small changes get small plans
 
-### The Shape Command: Adaptive Depth
+`/raftstack/shape` adjusts to the size of the job. For one or two files it barely plans at all:
 
-The `/raftstack/shape` command adapts to task complexity:
-
-**Quick Flow** (1-2 file changes):
 ```bash
 /raftstack/shape "add a loading spinner to the button"
 ```
-→ Minimal planning, fast implementation
 
-**Light Spec** (3-5 files, single feature):
+For three to five files you get a short spec with the key files listed:
+
 ```bash
 /raftstack/shape "add user authentication"
 ```
-→ Brief spec, identifies key files, then implements
 
-**Full Spec** (6+ files, architectural changes):
+For six or more, or anything that touches the architecture, you get a full plan and it waits for your approval:
+
 ```bash
 /raftstack/shape "migrate from REST to tRPC"
 ```
-→ Comprehensive planning, architecture review, approval gate
 
-The deeper the change, the more Claude Code forces you to think through the design before touching code.
+### All eight commands
 
-### Slash Commands in Action
-
-Here are the 8 commands bundled with RaftStack:
-
-| Command | Purpose |
+| Command | What it does |
 |---------|---------|
-| `/raftstack/shape` | Plan and implement features with adaptive depth |
-| `/raftstack/discover` | Extract coding patterns from existing code → `.claude/standards/` |
-| `/raftstack/inject` | Surface relevant skills/context based on current task |
-| `/raftstack/init-context` | Create project constitution (vision, standards, architecture) |
-| `/raftstack/index` | Index and organize discovered standards |
-| `/raftstack/migrate-configs` | Migrate monorepo configs to shared packages |
-| `/raftstack/help` | Interactive guide to all RaftStack features |
-| `/raftstack/_planning-protocol` | Enforce approval gates before implementation |
+| `/raftstack/shape` | Plans and builds a feature |
+| `/raftstack/discover` | Pulls patterns out of existing code into `.claude/standards/` |
+| `/raftstack/inject` | Brings in the skills and context for the task you're on |
+| `/raftstack/init-context` | Writes down the project's vision, standards and architecture |
+| `/raftstack/index` | Organises the standards it has found |
+| `/raftstack/migrate-configs` | Moves monorepo configs into shared packages |
+| `/raftstack/help` | Walks you through everything |
+| `/raftstack/_planning-protocol` | Makes sure plans get approved before code is written |
 
-These commands turn Claude Code from a "smart autocomplete" into a **structured development partner** that follows your team's conventions automatically.
+### An example
 
-### Real Example: Shaping a Feature
+Say you run `/raftstack/shape "add pagination to the users table"`. Claude looks for pagination you already have, then asks something like "Should this be cursor-based or offset pagination?" It comes back with a spec:
 
-Here's what happens when you run `/raftstack/shape "add pagination to the users table"`:
+- Files to change: `src/components/UsersTable.tsx` and `src/api/users.ts`
+- New types: `PaginationParams` and `PaginatedResponse<User>`
+- Tests: unit tests for the API and an integration test for the UI
 
-1. **Claude analyzes** your codebase to find existing pagination patterns
-2. **Asks clarifying questions**: "Should this be cursor-based or offset pagination?"
-3. **Creates a spec**:
-   - Files to modify: `src/components/UsersTable.tsx`, `src/api/users.ts`
-   - New types: `PaginationParams`, `PaginatedResponse<User>`
-   - Testing strategy: Unit tests for API, integration test for UI
-4. **Presents the plan** for your approval
-5. **Executes step-by-step** with test-driven development
+You approve it or you don't. Then it builds the thing step by step, tests included. You get to argue with the plan before there are hundreds of lines of code to argue with.
 
-You get to review the architecture _before_ Claude writes hundreds of lines of code. This prevents wasted work and ensures consistency with your codebase.
+### Only want the skills?
 
-> **💡 Key Insight**: AI tools are incredibly powerful at writing code, but terrible at choosing _what_ to write. The planning protocol inverts this: you guide the architecture, Claude handles the implementation. This is the division of labor that actually works.
-
-### Installing Skills Without Full Setup
-
-In v1.10.1, we added the `install-commands` command for projects that already have RaftStack but want to update their skills:
+If a project already has RaftStack, v1.10.1 added a command that updates the skills and leaves your hooks and configs alone:
 
 ```bash
 pnpm dlx @raftlabs/raftstack install-commands
 ```
 
-This updates `.claude/skills/` and `.claude/commands/` without touching your existing Git hooks or configs. Perfect for staying up-to-date as we add new skills and commands.
+## Where it fits
 
-## The Bigger Picture: A Complete Development Framework
+RaftStack is one step in how we start projects, which our senior engineers worked out together:
 
-RaftStack isn't meant to work alone. It's part of a comprehensive project setup workflow that our senior engineers collaboratively developed:
+1. Talk to a tech lead and write down the stack decisions
+2. Create the repo with Better-T-Stack, Turborepo or AWS Amplify
+3. Run `@raftlabs/raftstack init`
+4. Encrypt the environment variables with EnvX
+5. Set up Claude Code with the bundled skills
 
-1. **Tech Lead Consultation** — Discuss and document stack decisions before writing any code
-2. **Repository Initialization** — Use Better-T-Stack, Turborepo, or AWS Amplify based on project needs
-3. **Organization Standards** — Run `@raftlabs/raftstack init`
-4. **Environment Management** — Secure environment variables with EnvX encryption
-5. **AI Development Setup** — Initialize Claude Code with bundled skills for consistent AI-assisted development
+## Checking how a repo is doing
 
-This framework gives every engineer a clear, proven path from zero to productive. It's not about restricting creativity—it's about eliminating the boring parts so engineers can focus on solving interesting problems for our clients.
-
-## Metrics: Measuring What Matters
-
-The CLI includes a `metrics` command that helps teams understand their repository health:
+There's also a `metrics` command:
 
 ```bash
 pnpm dlx @raftlabs/raftstack metrics
 ```
 
-This shows:
+It shows how many commits follow the format, whether branches are named properly, which files would fail linting, and an overall score. It has been most useful when someone joins a project halfway through and wants to know what they're walking into.
 
-- Percentage of commits following Conventional Commits
-- Branch naming compliance
-- Files that would fail lint checks
-- Overall "health score" for the repository
+## The impact
 
-This isn't about policing—it's about visibility. Teams can see where they stand and track improvement over time. It's been particularly useful for onboarding new team members to existing projects, giving them instant insight into the codebase conventions.
+We rolled out v1.0 in January 2026 and v1.10 in February. Since then:
 
-## The Impact
+- Setting up a project went from 2-3 days to 20 seconds
+- Average test coverage went from 72% to 87%
+- Broken builds on main went from two or three a week to none in the last two months
 
-After rolling this out organization-wide (v1.0 in January 2026, v1.10 in February 2026), we've seen:
+Some of it is harder to measure. Pull requests are smaller and quicker to review. New engineers settle in faster because every project works the same way. We've stopped discussing formatting altogether.
 
-### Efficiency Gains
-- **Project setup time**: 2-3 days → 20 seconds
-- **Commit message quality**: Drastically improved, with clear history across all projects
-- **PR review time**: Reduced because changes are smaller and better documented
-- **Onboarding time**: New engineers get productive faster because every project works the same way
-- **Code review friction**: Eliminated debates about formatting—it's all automated
+The bit I like most is opening any repo at RaftLabs and knowing what I'll find.
 
-### Quality Improvements (v1.10+)
-- **Test coverage**: 72% → 87% average across projects
-- **Broken builds pushed to main**: ~2-3 per week → 0 in the last 2 months
-- **Time to detect bugs**: Shifted left—caught before code review instead of in production
-- **AI-generated code quality**: Skills enforce RaftLabs patterns automatically
+## Try it
 
-### Developer Experience
-- **Confidence in refactoring**: Comprehensive tests act as safety nets
-- **Consistency across projects**: Every repo follows the same patterns
-- **Planning quality**: `/shape` command forces deliberate design before implementation
-- **Context retention**: `.claude/standards/` captures institutional knowledge
-
-But the biggest win? **Confidence**. When I look at any RaftLabs repository now, I know exactly what I'll find. The same hooks, the same commit format, the same branch naming, the same PR templates, the same test coverage standards, and the same AI-enforced coding patterns. It just works.
-
-## Try It Yourself
-
-RaftStack is published on npm and works with any TypeScript project:
+It's on npm and works with any TypeScript project:
 
 ```bash
 # Full setup: Git hooks, commit standards, AI skills
@@ -599,11 +482,7 @@ pnpm dlx @raftlabs/raftstack setup-protection
 pnpm dlx @raftlabs/raftstack metrics
 ```
 
-Full documentation is on the [npm package page](https://www.npmjs.com/package/@raftlabs/raftstack).
-
-### Using Claude Code Skills
-
-Once installed, use the skills in [Claude Code](https://claude.ai/code):
+The full docs are on the [npm page](https://www.npmjs.com/package/@raftlabs/raftstack). To use the skills, open [Claude Code](https://claude.ai/code) in the project:
 
 ```bash
 # Plan a feature with adaptive depth
@@ -616,25 +495,11 @@ Once installed, use the skills in [Claude Code](https://claude.ai/code):
 /raftstack/init-context
 ```
 
-The skills work seamlessly—Claude Code automatically applies RaftLabs standards to any code it generates.
+## What I want to add
 
----
+- Moving shared ESLint and TypeScript configs across a monorepo
+- Test coverage over time in the metrics
+- Custom skills, so teams can write their own
+- A VS Code extension for `/shape` and the other commands
 
-## What's Next
-
-RaftStack continues to evolve. Here's what's on the roadmap:
-
-- **Monorepo config migration** - Standardize shared ESLint/TypeScript configs across workspaces
-- **Enhanced metrics** - Visualize test coverage trends over time
-- **Custom skill templates** - Let teams define their own domain-specific skills
-- **IDE integrations** - VS Code extension for instant access to `/shape` and other commands
-
----
-
-Building developer tools that save time is satisfying, but building tools that improve _quality_ across an entire organization? That's a different level of impact.
-
-I'm grateful to work at a company that values engineering excellence enough to invest in internal tooling. RaftLabs gave me the time and trust to build something that benefits every engineer and every client project we deliver.
-
-If your team is growing and noticing similar coordination challenges, consider whether better tooling might help. It's not about discipline—it's about making the right thing the easy thing. And in 2026, "the right thing" includes AI that understands your team's standards, Git hooks that enforce test coverage, and a 20-second setup that makes excellence automatic.
-
-Sometimes the best code you write is the code that writes code. And sometimes the best tool you build is the one that makes it impossible to ship bad code.
+If your team is growing and the same small disagreements keep coming back, see if a tool could settle them. People don't need more discipline. They need the right thing to be the easy thing.

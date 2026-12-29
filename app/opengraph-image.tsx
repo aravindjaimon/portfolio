@@ -1,13 +1,13 @@
 import { ImageResponse } from "next/og";
+import { personalInfo } from "@/lib/data";
 import { archivoFonts } from "./fonts/archivo";
 
-export const alt = "Aravind Jaimon - Lead Software Engineer";
+export const alt =
+  "Aravind Jaimon, lead software engineer. I was engineer number one.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const INK = "#111111";
-
-/** Share card: a spec-sheet index card on paper. */
+/** Share card: the opening of the home page. */
 export default async function Image() {
   return new ImageResponse(
     <div
@@ -15,81 +15,40 @@ export default async function Image() {
         height: "100%",
         width: "100%",
         display: "flex",
-        padding: 56,
-        background: "#F3F0E8",
-        color: INK,
+        flexDirection: "column",
+        justifyContent: "space-between",
+        padding: 64,
+        background: "#EEF2F5",
+        color: "#10151B",
         fontFamily: "Archivo Black",
+        position: "relative",
       }}
     >
       <div
         style={{
-          flex: 1,
+          position: "absolute",
+          top: 35,
+          right: -90,
+          width: 560,
+          height: 560,
+          borderRadius: "50%",
+          background: "#FF6229",
+        }}
+      />
+      <div style={{ display: "flex", fontSize: 34 }}>Aravind Jaimon</div>
+      <div
+        style={{
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: 56,
-          background: "#FFFFFF",
-          border: `4px solid ${INK}`,
-          boxShadow: `14px 14px 0 0 ${INK}`,
-          position: "relative",
+          width: 1000,
+          fontSize: 116,
+          lineHeight: 0.98,
+          letterSpacing: -5,
         }}
       >
-        <div style={{ display: "flex", fontSize: 56, letterSpacing: -4 }}>
-          {"<"}
-          <span style={{ color: "#2B2BFF" }}>A</span>J{"/>"}
-        </div>
-        <div
-          style={{
-            position: "absolute",
-            top: 52,
-            right: 56,
-            display: "flex",
-            padding: "10px 18px",
-            background: "#F5E642",
-            border: `4px solid ${INK}`,
-            fontSize: 26,
-            transform: "rotate(-3deg)",
-          }}
-        >
-          EMPLOYEE #001
-        </div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div
-            style={{
-              fontSize: 118,
-              lineHeight: 0.9,
-              letterSpacing: -4,
-              textTransform: "uppercase",
-            }}
-          >
-            Aravind Jaimon
-          </div>
-          <div style={{ display: "flex", alignItems: "center", marginTop: 28 }}>
-            <div
-              style={{
-                display: "flex",
-                padding: "10px 20px",
-                background: "#2B2BFF",
-                color: "#FFFFFF",
-                border: `4px solid ${INK}`,
-                fontSize: 28,
-                whiteSpace: "nowrap",
-              }}
-            >
-              LEAD SOFTWARE ENGINEER
-            </div>
-            <div
-              style={{
-                display: "flex",
-                marginLeft: 24,
-                fontSize: 28,
-                whiteSpace: "nowrap",
-              }}
-            >
-              1 → 30+ · 1M+ USERS
-            </div>
-          </div>
-        </div>
+        {personalInfo.headline}
+      </div>
+      <div style={{ display: "flex", fontSize: 34 }}>
+        {`${personalInfo.title}, RaftLabs`}
       </div>
     </div>,
     { ...size, fonts: await archivoFonts() }

@@ -5,11 +5,11 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Aravind Jaimon | Lead Software Engineer",
     short_name: "Aravind Jaimon",
     description:
-      "Portfolio of Aravind Jaimon - Lead Software Engineer building systems for millions",
+      "Aravind Jaimon, lead software engineer and first engineer at RaftLabs",
     start_url: "/",
     display: "standalone",
-    background_color: "#F3F0E8",
-    theme_color: "#F3F0E8",
+    background_color: "#EEF2F5",
+    theme_color: "#EEF2F5",
     icons: [
       { src: "/icon", sizes: "32x32", type: "image/png" },
       { src: "/apple-icon", sizes: "180x180", type: "image/png" },

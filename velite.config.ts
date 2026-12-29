@@ -85,7 +85,13 @@ const projects = defineCollection({
       stack: s.array(s.string()),
       timeline: s.string().optional(),
       teamSize: s.string().optional(),
-      /** Key into the SVG glyph map used by the project cards' morph demo */
+      /** One plain sentence saying what changed */
+      headline: s.string(),
+      /** The short version, for readers who won't open the case study */
+      summary: s.string(),
+      /** Featured projects get a full section with a diagram on the home page */
+      featured: s.boolean().default(false),
+      /** Key into `projectDiagrams` in lib/dots.ts */
       glyph: s.enum([
         "ledger",
         "brain",
@@ -113,6 +119,8 @@ const profile = defineCollection({
     title: s.string(),
     subtitle: s.string(),
     tagline: s.string(),
+    headline: s.string(),
+    intro: s.string(),
     email: s.string(),
     linkedin: s.string(),
     github: s.string(),

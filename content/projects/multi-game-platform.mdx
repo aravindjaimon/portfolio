@@ -30,52 +30,34 @@ stack:
   - Vercel
 timeline: 5 months
 teamSize: 3 engineers
+headline: "2,000 games, and a four-second wait."
+summary: >-
+  A gaming portal that took more than four seconds to load, on a site where most people are on their phones. Now it's under two.
 glyph: joystick
 ---
 
-## Overview
+## What was wrong
 
-As Lead Software Engineer on a team of 3, I architected and built a high-performance gaming portal hosting over 2000 casual and HTML5 games. The platform needed to handle traffic spikes, deliver games quickly across global audiences, and provide a seamless mobile experience while preparing for future cryptocurrency payment integration.
+The portal has over 2,000 games, and the first page took more than four seconds to appear, mostly because of thumbnails nobody had optimised. Games made the page jump around as they loaded. About 60% of visitors were on phones, where the touch controls were poor, and promotions brought in more people than the site could handle.
 
-## The Challenge
+## What we built
 
-Create a high-performance gaming portal hosting 2000+ games with cryptocurrency payment integration plans.
+I led a team of three. Catalogue pages are generated ahead of time and refreshed in the background with Next.js. Thumbnails load as you scroll, with a blurred version in place first. Games open in a container that fits the screen and has touch controls that work. Everything is cached close to the player on Vercel's CDN.
 
-- Initial page loads took 4+ seconds due to unoptimized game thumbnails and metadata
-- Game iframe loading caused layout shifts and poor Core Web Vitals scores
-- Mobile users represented 60% of traffic but had poor touch controls
-- Existing architecture couldn't handle concurrent user spikes during promotions
+## The choices I'd defend
 
-## Technical Approach
+**Static pages that refresh themselves (ISR).** Fast for visitors, and still up to date.
 
-- Implemented ISR (Incremental Static Regeneration) with Next.js for game catalog pages
-- Built lazy-loading system with blur placeholders for 2000+ game thumbnails
-- Created responsive game container with touch-optimized controls overlay
-- Designed edge caching strategy using Vercel's global CDN
+**Vercel's network, not a CDN of our own.** Nothing to configure, and it clears its own cache.
 
-## Key Decisions
+**Radix UI.** Plenty of people who play games have a disability. They should be able to use the menus.
 
-### Next.js ISR over traditional SSR
+## How it turned out
 
-Static generation with revalidation balanced freshness with performance
+Load time went from four seconds to under two, and Core Web Vitals went green across the board. The site copes with three times as many people at once. After we fixed the touch controls, 35% fewer mobile visitors left straight away.
 
-### Vercel Edge Network over custom CDN
+## What I took away
 
-Zero-config global distribution with automatic cache invalidation
-
-### Radix UI for accessibility
-
-Gaming audience includes users with disabilities - accessibility is not optional
-
-## Results
-
-- Page load time reduced from 4s to under 2s (50% improvement)
-- Core Web Vitals scores improved to green across all metrics
-- Platform handles 3x previous concurrent user capacity
-- Mobile bounce rate decreased by 35% after touch optimization
-
-## Lessons Learned
-
-1. Image optimization is often the lowest-hanging fruit for performance
-2. ISR is powerful but requires careful cache invalidation strategy
-3. Mobile-first isn't just responsive design - it's rethinking interactions
+- Look at the images first. It's nearly always the images.
+- ISR is great until you have to work out when to clear the cache.
+- Designing for phones means rethinking how things work, not just how they fit.

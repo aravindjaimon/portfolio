@@ -31,52 +31,37 @@ stack:
   - Gemini
 timeline: 4 months
 teamSize: 2 engineers
+headline: "A chatbot that reads the docs first."
+summary: >-
+  Generic chatbots kept getting specific questions wrong, so this one looks things up in the company's own documents before it answers. Two of us built it in four months. The pilot customers ended up with 80% fewer support tickets.
+featured: true
 glyph: brain
 ---
 
-## Overview
+## What was wrong
 
-As Full Stack Engineer on a team of 2, I built a production-ready RAG (Retrieval-Augmented Generation) AI assistant that businesses can embed into their websites. The system ingests custom knowledge bases and provides contextually accurate responses while supporting multiple LLM providers for flexibility and cost optimization.
+Generic chatbots couldn't answer questions about one particular business accurately. The tools that could do better were hard to set up, and there was no easy way to switch AI provider when the cost or the quality changed.
 
-## The Challenge
+## What we built
 
-Create an intelligent, context-aware AI assistant that can be embedded into any website with domain-specific knowledge.
+You give it your documents. It splits them into overlapping chunks, so a sentence doesn't lose its context, and stores them so they can be searched by meaning. When someone asks a question, it finds the right passages first and answers from those.
 
-- Generic chatbots couldn't answer domain-specific questions accurately
-- Existing solutions required significant technical expertise to integrate
-- No easy way to switch between AI providers based on cost/performance needs
-- Real-time streaming responses were essential for good UX but complex to implement
+It works with both OpenAI and Gemini, and you can swap between them. The widget goes on a site with one script tag and lives in its own Shadow DOM, so it can't mess up the page's styles.
 
-## Technical Approach
+## The choices I'd defend
 
-- Implemented vector embeddings using OpenAI's ada-002 for semantic search
-- Built chunking pipeline with overlap to maintain context across document segments
-- Created abstraction layer supporting OpenAI GPT-4 and Google Gemini interchangeably
-- Designed embeddable widget using Shadow DOM for style isolation
+**pgvector, not a separate vector database.** We already had Postgres. At our size it was fast enough, and it was one less thing to run.
 
-## Key Decisions
+**Server-sent events for streaming.** The answer only travels one way, so WebSockets were more than we needed.
 
-### PostgreSQL with pgvector over dedicated vector DB
+**A proper admin panel.** The people who know the answers usually aren't developers. They needed to update the documents without asking us.
 
-Reduced infrastructure complexity while maintaining acceptable performance for our scale
+## How it turned out
 
-### Server-Sent Events for streaming
+Support tickets fell by 80% for the pilot customers. Finding the right passage takes under 200ms. Sending the simple questions to a cheaper model cut costs by 40%.
 
-Better browser compatibility than WebSockets for unidirectional real-time data
+## What I took away
 
-### Admin panel for knowledge management
-
-Non-technical users needed to update FAQs and documentation without developer involvement
-
-## Results
-
-- 80% reduction in support ticket volume for pilot customers
-- Sub-200ms retrieval latency for knowledge base queries
-- Seamless integration requiring only a script tag to embed
-- Cost flexibility allowing 40% reduction by switching models for simple queries
-
-## Lessons Learned
-
-1. Chunk size and overlap significantly impact retrieval quality - requires experimentation
-2. Prompt engineering is as important as the retrieval system itself
-3. Users expect instant responses - streaming is not optional for chat interfaces
+- Chunk size matters more than you'd think, and the only way to get it right is to try things.
+- The prompt matters as much as the search does.
+- Nobody will sit and watch a spinner in a chat window. Stream the answer.

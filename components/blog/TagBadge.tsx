@@ -12,11 +12,11 @@ export function TagBadge({
   size = "sm",
 }: TagBadgeProps) {
   const sizeClasses = {
-    sm: "text-[11px] px-2 py-0.5",
-    md: "text-xs px-2.5 py-1",
+    sm: "text-sm px-2.5 py-0.5",
+    md: "text-sm px-3 py-1",
   };
 
-  const baseClasses = `inline-block ${sizeClasses[size]} bg-card border-2 font-mono uppercase tracking-wider`;
+  const baseClasses = `inline-block ${sizeClasses[size]} bg-card rounded-full `;
   const hoverClasses = clickable ? "hover:bg-highlight" : "";
 
   if (clickable) {

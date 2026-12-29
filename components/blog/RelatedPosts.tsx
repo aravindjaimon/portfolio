@@ -11,7 +11,7 @@ export function RelatedPosts({ currentSlug }: RelatedPostsProps) {
   if (relatedPosts.length === 0) return null;
 
   return (
-    <section className="mt-16 pt-12 border-t-2">
+    <section className="mt-16 pt-12 border-t">
       <h2 className="display text-2xl sm:text-3xl mb-8">
         Related <span className="text-primary">Articles</span>
       </h2>

@@ -13,18 +13,18 @@ interface BlogCardProps {
 export function BlogCard({ post, featured = false }: BlogCardProps) {
   return (
     <article
-      className={`card press group relative h-full flex flex-col ${
+      className={`card group relative overflow-hidden h-full flex flex-col ${
         featured ? "md:col-span-2 md:grid md:grid-cols-2" : ""
       }`}
     >
       <div
-        className={`relative aspect-video overflow-hidden border-b-2 ${featured ? "md:border-b-0 md:border-r-2 md:aspect-auto" : ""}`}
+        className={`relative aspect-video overflow-hidden border-b ${featured ? "md:md:aspect-auto" : ""}`}
       >
         <Image
           src={post.coverImage}
           alt=""
           fill
-          className="object-cover grayscale-[35%] group-hover:grayscale-0 transition-[filter] duration-300"
+          className="object-cover"
           sizes={
             featured
               ? "(max-width: 768px) 100vw, 66vw"
@@ -42,7 +42,7 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
         </div>
 
         <h2
-          className={`font-extrabold tracking-tight leading-tight ${
+          className={`font-bold tracking-tight leading-tight ${
             featured
               ? "text-2xl sm:text-3xl md:text-4xl"
               : "text-xl sm:text-2xl"
@@ -66,13 +66,11 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
             <TagBadge key={tag} tag={tag} />
           ))}
           {post.tags.length > 3 && (
-            <span className="text-xs font-mono self-center">
-              +{post.tags.length - 3}
-            </span>
+            <span className="text-sm self-center">+{post.tags.length - 3}</span>
           )}
         </div>
 
-        <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider pt-4 border-t-2">
+        <div className="flex items-center justify-between text-sm pt-4 border-t">
           <span>{post.author}</span>
           <time dateTime={post.publishedAt}>
             {formatDate(post.publishedAt)}

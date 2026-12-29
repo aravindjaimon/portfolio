@@ -59,7 +59,7 @@ export function NewsletterSignup({
     return (
       <div className={className}>
         {state === "success" ? (
-          <div className="flex items-center gap-2 text-green-800 font-mono text-sm">
+          <div className="flex items-center gap-2 text-green-800 text-base">
             <Check size={16} />
             Thanks for subscribing!
           </div>
@@ -78,7 +78,7 @@ export function NewsletterSignup({
                   if (state === "error") setState("idle");
                 }}
                 placeholder="your@email.com"
-                className="w-full pl-10 pr-4 py-2 bg-card border-2 text-foreground placeholder:text-muted-foreground font-mono text-sm focus:outline-none focus:border-primary transition-colors"
+                className="w-full pl-10 pr-4 py-2 bg-card rounded-xl text-foreground placeholder:text-muted-foreground text-base focus:outline-none focus:border-primary transition-colors"
                 disabled={state === "loading"}
                 required
               />
@@ -86,14 +86,14 @@ export function NewsletterSignup({
             <button
               type="submit"
               disabled={state === "loading"}
-              className="px-4 py-2 bg-primary text-primary-foreground font-mono text-sm hover:bg-foreground transition-colors disabled:opacity-50"
+              className="px-4 py-2 bg-primary text-primary-foreground text-base hover:bg-foreground transition-colors disabled:opacity-50"
             >
               {state === "loading" ? "..." : <ArrowRight size={16} />}
             </button>
           </form>
         )}
         {state === "error" && (
-          <p className="mt-2 text-red-700 text-xs font-mono flex items-center gap-1">
+          <p className="mt-2 text-red-700 text-sm flex items-center gap-1">
             <AlertCircle size={12} />
             {errorMessage}
           </p>
@@ -103,31 +103,28 @@ export function NewsletterSignup({
   }
 
   return (
-    <div className={`p-6 bg-card border-2 ${className}`}>
+    <div className={`p-6 bg-card rounded-xl ${className}`}>
       <div className="flex items-center gap-3 mb-4">
         <div className="p-2 bg-primary/10 border border-primary/20">
           <Mail size={20} className="text-primary" />
         </div>
         <div>
-          <h4 className="font-extrabold uppercase tracking-tight text-lg">
-            Stay Updated
-          </h4>
-          <p className="text-muted-foreground text-xs font-mono">
-            No spam, unsubscribe anytime
+          <h4 className="font-bold text-lg">New posts by email</h4>
+          <p className="text-muted-foreground text-sm">
+            Unsubscribe whenever you like
           </p>
         </div>
       </div>
 
       {state === "success" ? (
-        <div className="flex items-center gap-2 p-3 bg-green-500/10 border border-green-500/20 text-green-800 font-mono text-sm">
+        <div className="flex items-center gap-2 p-3 bg-green-500/10 border border-green-500/20 text-green-800 text-base">
           <Check size={16} />
           Thanks for subscribing! Check your inbox.
         </div>
       ) : (
         <>
           <p className="text-muted-foreground text-sm mb-4">
-            Get notified about new blog posts on software engineering,
-            architecture, and building products.
+            I&apos;ll email you when I publish something. That&apos;s it.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-3">
@@ -144,14 +141,14 @@ export function NewsletterSignup({
                   if (state === "error") setState("idle");
                 }}
                 placeholder="your@email.com"
-                className="w-full pl-10 pr-4 py-3 bg-background border-2 text-foreground placeholder:text-muted-foreground font-mono text-sm focus:outline-none focus:border-primary transition-colors"
+                className="w-full pl-10 pr-4 py-3 bg-background border text-foreground placeholder:text-muted-foreground text-base focus:outline-none focus:border-primary transition-colors"
                 disabled={state === "loading"}
                 required
               />
             </div>
 
             {state === "error" && (
-              <p className="text-red-700 text-xs font-mono flex items-center gap-1">
+              <p className="text-red-700 text-sm flex items-center gap-1">
                 <AlertCircle size={12} />
                 {errorMessage}
               </p>
@@ -160,7 +157,7 @@ export function NewsletterSignup({
             <button
               type="submit"
               disabled={state === "loading"}
-              className="w-full py-3 bg-primary text-primary-foreground font-mono text-sm hover:bg-foreground transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full py-3 bg-primary text-primary-foreground text-base hover:bg-foreground transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {state === "loading" ? (
                 "Subscribing..."

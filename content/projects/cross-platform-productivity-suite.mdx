@@ -31,50 +31,36 @@ stack:
   - Fluent UI
 timeline: 10 months
 teamSize: 5 engineers
+headline: "Meetings in actual 3D rooms."
+summary: >-
+  A virtual office for remote teams: video calls, whiteboards and 3D meeting rooms. It runs in the browser and on Mac, Windows and Linux, and 85% of the code is shared.
 glyph: cube
 ---
 
-## Overview
+## What was wrong
 
-As Lead Developer on a team of 5, I led development of a virtual workspace platform designed for distributed teams. The product combined video conferencing, spatial 3D meeting rooms, real-time whiteboarding, and document collaboration - all accessible from web browsers and native desktop applications.
+Remote teams were juggling five or more tools to get through a day: Zoom, Miro, Slack and so on. Meetings felt flat. And the apps behaved differently depending on which computer you had.
 
-## The Challenge
+## What we built
 
-Build a unified productivity platform for remote teams across Web, macOS, Windows, and Linux.
+There were five of us and I was lead developer. Everything lives in one repo, and the web app and the Electron app share the same React components.
 
-- Teams using 5+ different tools for remote collaboration (Zoom, Miro, Slack, etc.)
-- No spatial awareness in meetings - participants felt disconnected
-- Platform-specific apps meant inconsistent experiences across teams
+The meeting rooms are built in Three.js, and the sound is positional, so you hear people from where they're sitting. Video runs on Agora with our own layout on top. The whiteboard uses Konva and CRDTs, so several people can draw at once without overwriting each other.
 
-## Technical Approach
+## The choices I'd defend
 
-- Architected monorepo with shared React component library across web and Electron
-- Built 3D meeting rooms using Three.js with spatial audio positioning
-- Integrated Agora SDK for low-latency video with custom layout engine
-- Created real-time whiteboard using Konva.js with CRDT-based synchronization
+**One Nx monorepo.** It's how we got to 85% shared code while still tuning each platform where it mattered.
 
-## Key Decisions
+**Three.js, not Unity.** It loads faster and it gets along with React.
 
-### Monorepo with Nx over separate repositories
+**Agora, not our own WebRTC servers.** The quality is consistent around the world, and we didn't have to run any of it.
 
-Enabled 85% code sharing between web and desktop while maintaining platform-specific optimizations
+## How it turned out
 
-### Three.js for 3D over Unity WebGL
+Four platforms with 85% of the code in common. It loads 25% faster than the Electron apps we compared it with, and people in our user studies said they felt more involved in the spatial audio meetings.
 
-Faster load times and better integration with React ecosystem
+## What I took away
 
-### Agora over self-hosted WebRTC
-
-Global edge network provided consistent quality without infrastructure complexity
-
-## Results
-
-- 85% code reuse across web, macOS, Windows, and Linux clients
-- 25% faster initial load compared to competing Electron apps
-- Spatial audio meetings increased perceived engagement in user studies
-
-## Lessons Learned
-
-1. Monorepos require investment in tooling but pay dividends at scale
-2. 3D web experiences need aggressive LOD (level of detail) management
-3. Real-time collaboration needs conflict resolution strategy from day one
+- Monorepos need real work on tooling up front. It pays off later.
+- 3D on the web gets slow fast. Be ruthless about detail on anything far away.
+- If people edit together, decide how conflicts work on day one.

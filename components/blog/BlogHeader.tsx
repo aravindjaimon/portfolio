@@ -11,8 +11,8 @@ interface BlogHeaderProps {
 
 export function BlogHeader({ post }: BlogHeaderProps) {
   return (
-    <header className="px-4 sm:px-6 pt-8 md:pt-12">
-      <div className="max-w-7xl mx-auto">
+    <header className="px-[var(--pad)] pt-8 md:pt-12">
+      <div>
         <div className="max-w-4xl">
           {/* Meta badges */}
           <div className="flex flex-wrap items-center gap-3 mb-6">
@@ -38,7 +38,7 @@ export function BlogHeader({ post }: BlogHeaderProps) {
           </div>
 
           {/* Author and date */}
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-sm text-muted-foreground font-mono uppercase tracking-wider">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-sm text-muted-foreground ">
             <span className="flex items-center gap-2">
               <User size={14} aria-hidden />
               {post.author}
@@ -67,7 +67,7 @@ export function BlogHeader({ post }: BlogHeaderProps) {
             fill
             priority
             className="object-cover"
-            sizes="(max-width: 1152px) 100vw, 1152px"
+            sizes="100vw"
           />
         </div>
       </div>

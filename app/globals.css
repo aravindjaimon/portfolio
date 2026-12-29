@@ -1,21 +1,22 @@
 @import "tailwindcss";
+@import "./home.css" layer(components);
 
-/* Spec Sheet — paper, ink, one cobalt accent, one highlighter. */
+/* Pale sky, ink, and two dots: orange for me, blue for everyone else. */
 @theme {
-  --color-background: #f3f0e8;
-  --color-foreground: #111111;
+  --color-background: #eef2f5;
+  --color-foreground: #10151b;
   --color-card: #ffffff;
-  --color-primary: #2b2bff;
+  --color-primary: #1f55c9;
   --color-primary-foreground: #ffffff;
-  --color-highlight: #f5e642;
-  --color-border: #111111;
-  --color-muted-foreground: #4a4a46;
+  --color-highlight: #d3e1fa;
+  --color-border: #c9d2da;
+  --color-muted-foreground: #4b5763;
+  --color-orange: #ff6229;
 
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-funnel-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    var(--font-funnel-display), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
-
-  --shadow-hard: 6px 6px 0 0 #111111;
-  --shadow-hard-sm: 3px 3px 0 0 #111111;
 }
 
 @layer base {
@@ -23,24 +24,28 @@
     @apply border-border;
   }
   html {
-    overflow-x: hidden;
-    scrollbar-color: #111111 #f3f0e8;
+    overflow-x: clip;
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    overflow-x: hidden;
+    position: relative;
+    --pad: clamp(1.25rem, 5vw, 6rem);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
   }
   ::selection {
-    background: var(--color-highlight);
+    background: var(--color-orange);
     color: var(--color-foreground);
   }
   :focus-visible {
     outline: 3px solid var(--color-primary);
-    outline-offset: 2px;
+    outline-offset: 4px;
+    border-radius: 4px;
   }
-  a,
-  button {
-    text-underline-offset: 0.2em;
+  button,
+  summary {
+    cursor: pointer;
   }
   /* Long inline paths/identifiers wrap instead of running off narrow screens */
   :not(pre) > code {
@@ -49,110 +54,177 @@
 }
 
 @layer components {
-  /* Expanded, heavy display type */
   .display {
-    font-weight: 900;
-    font-stretch: 125%;
-    font-variation-settings: "wdth" 125;
-    text-transform: uppercase;
-    line-height: 0.88;
-    letter-spacing: -0.02em;
-    /* Safety net: only breaks a word that cannot fit on a line by itself */
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
     overflow-wrap: break-word;
   }
-  /* Metric value sized to its card; the card must be an `@container` */
-  .stat {
-    font-weight: 900;
-    font-stretch: 125%;
-    font-variation-settings: "wdth" 125;
-    font-size: clamp(1.125rem, 12cqi, 2.5rem);
-    line-height: 1;
-    overflow-wrap: anywhere;
-    letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums;
+  .lead {
+    font-size: clamp(1.1875rem, 1rem + 0.6vw, 1.75rem);
+    line-height: 1.5;
+    max-width: 36em;
+    text-wrap: pretty;
+  }
+  .muted {
+    color: var(--color-muted-foreground);
   }
   .card {
     background: var(--color-card);
-    border: 2px solid var(--color-border);
-    box-shadow: var(--shadow-hard);
-  }
-  /* Presses into its own shadow */
-  .press {
-    transition:
-      transform 120ms ease-out,
-      box-shadow 120ms ease-out,
-      background-color 120ms ease-out;
-  }
-  .press:hover {
-    transform: translate(3px, 3px);
-    box-shadow: var(--shadow-hard-sm);
-  }
-  .press:active {
-    transform: translate(6px, 6px);
-    box-shadow: none;
-  }
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4em;
-    padding: 0.2rem 0.5rem;
-    border: 2px solid var(--color-border);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 1.4;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    white-space: nowrap;
-  }
-  .sticker {
-    background: var(--color-highlight);
-    border: 2px solid var(--color-border);
-    box-shadow: var(--shadow-hard-sm);
-    transform: rotate(-3deg);
+    border-radius: 1.25rem;
   }
   .btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.8rem 1.4rem;
-    border: 2px solid var(--color-border);
-    box-shadow: var(--shadow-hard);
-    font-weight: 800;
-    font-size: 0.95rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.7rem 1.6rem;
+    border-radius: 999px;
+    background: var(--color-foreground);
+    color: var(--color-background);
+    font-size: 1.125rem;
+    font-weight: 600;
+    transition: background-color 160ms ease-out;
   }
-}
-
-@layer utilities {
-  /* Infinite horizontal ticker; children duplicated once for a seamless loop */
-  .marquee {
+  .btn:hover {
+    background: var(--color-primary);
+  }
+  .btn:focus-visible {
+    border-radius: 999px;
+  }
+  .link {
+    display: inline-block;
+    padding-block: 0.6rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+  .link:hover {
+    text-decoration-thickness: 4px;
+  }
+  .actions {
     display: flex;
-    width: max-content;
-    animation: marquee var(--marquee-duration, 40s) linear infinite;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.75rem;
   }
-  .marquee:hover {
-    animation-play-state: paused;
+  .site-header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1.5rem;
+    padding: 1.1rem var(--pad);
+    font-size: 1.0625rem;
+    font-weight: 600;
   }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
+  .site-header nav {
+    display: flex;
+    gap: clamp(1rem, 2.5vw, 2.25rem);
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee {
-    animation: none;
+  @media (max-width: 359px) {
+    .site-header {
+      gap: 0 0.75rem;
+      font-size: 0.9375rem;
+    }
+    .site-header nav {
+      gap: 0.75rem;
+    }
   }
-  .press,
-  .press:hover,
-  .press:active {
-    transition: none;
+  .site-header a,
+  .site-footer a {
+    padding-block: 0.6rem;
+    text-underline-offset: 0.3em;
+    text-decoration-thickness: 2px;
+  }
+  .site-header a:hover,
+  .site-footer a:hover {
+    text-decoration-line: underline;
+  }
+  .site-footer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding: 1.75rem var(--pad);
+    background: var(--color-orange);
+    font-weight: 600;
+  }
+  .site-footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.75rem;
   }
 }
 
 .giscus {
   width: 100%;
+}
+
+/* Case studies */
+@layer components {
+  .case {
+    display: grid;
+    gap: clamp(3rem, 6vw, 5.5rem);
+    padding: clamp(7rem, 11vw, 10rem) var(--pad) clamp(4rem, 8vw, 8rem);
+  }
+  .case h1 {
+    max-width: 13em;
+    margin-block: 0.75rem 1.5rem;
+    font-size: clamp(2.5rem, 7vw, 7rem);
+  }
+  .case-top {
+    display: grid;
+    gap: clamp(3rem, 6vw, 5.5rem);
+  }
+  @media (min-width: 768px) {
+    .case-split {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      align-items: center;
+    }
+    .case-split h1 {
+      font-size: clamp(2.5rem, 5.6vw, 6rem);
+    }
+  }
+  .case-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem clamp(2rem, 5vw, 5rem);
+    font-size: 1.1875rem;
+  }
+  .case-facts dt {
+    color: var(--color-muted-foreground);
+    font-size: 1rem;
+  }
+  .case-body {
+    max-width: 46rem;
+  }
+  .case-body article > :first-child {
+    margin-top: 0;
+  }
+  .case-next .display {
+    display: block;
+    max-width: 16em;
+    margin-bottom: 2rem;
+    font-size: clamp(2rem, 4.5vw, 4.5rem);
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.14em;
+  }
+  .case-next .display span {
+    /* inline-block keeps the heading's underline off the label */
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 0.75rem;
+    font: 600 1.125rem/1.5 var(--font-sans);
+    letter-spacing: normal;
+  }
 }

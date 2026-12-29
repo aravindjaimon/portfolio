@@ -31,52 +31,37 @@ stack:
   - PostgreSQL
 timeline: 6 months
 teamSize: 3 engineers
+headline: "Stores were waiting five minutes just to open."
+summary: >-
+  Hundreds of shops couldn't start the day until their tills had finished syncing. Three of us rebuilt the app in Rust and got it under ten seconds. If the internet goes down, they can keep selling for a day.
+featured: true
 glyph: terminal
 ---
 
-## Overview
+## What was wrong
 
-As Full Stack Developer on a team of 3, I rebuilt a critical desktop application for a retail chain managing hundreds of stores. The legacy Electron-based POS client suffered from slow synchronization and high memory usage, directly impacting store operations and causing inventory discrepancies.
+The old till app was built on Electron. It used over 800MB of memory, which was enough to crash the older machines. A full sync took more than five minutes and nobody could open the store until it was done. If the network dropped, everything stopped.
 
-## The Challenge
+It also got things wrong. Up to 15% of the stock figures in store didn't match the server. This is a chain that does half a million transactions a day.
 
-Legacy sync system taking 5+ minutes, causing operational delays for retail stores processing half a million daily transactions.
+## What we built
 
-- Legacy Electron app consumed 800MB+ RAM, causing crashes on older hardware
-- Full data sync took 5+ minutes, blocking store opening procedures
-- Inventory discrepancies between local and server data reached 15%
-- No offline capability meant network issues halted all operations
+We started again with Tauri and Rust. The app only sends what changed since last time, so there's far less to wait for, and the sync runs in the background while people work. Everything is kept in a local SQLite database, so the till doesn't care whether the internet is up.
 
-## Technical Approach
+## The choices I'd defend
 
-- Rebuilt using Tauri with Rust backend for an ~80% smaller binary and better performance
-- Implemented delta sync algorithm - only changed records transfer
-- Created local SQLite cache with conflict resolution for offline-first operation
-- Built background sync service that runs without blocking UI operations
+**Tauri, not Electron.** The download is about 80% smaller, and Rust gets through the data processing quickly.
 
-## Key Decisions
+**SQLite on the machine.** It's been around forever and it handles lots of reads at once without fuss.
 
-### Tauri over Electron
+**Operational transforms for conflicts.** When two edits collide, the result is predictable and we keep what the person meant to do.
 
-80% smaller binary size and native Rust performance for data processing
+## How it turned out
 
-### SQLite for local storage
+Sync went from over five minutes to under ten seconds. Memory went from 800MB to under 100MB. Stock mismatches dropped from 15% to under 5%, and a store can run offline for up to 24 hours.
 
-Battle-tested embedded database with excellent concurrent read performance
+## What I took away
 
-### Operational Transform for conflicts
-
-Predictable conflict resolution that preserves user intent
-
-## Results
-
-- Sync time reduced from 5+ minutes to under 10 seconds (97% improvement)
-- Memory usage dropped from 800MB to under 100MB
-- Inventory discrepancies reduced from 15% to under 5%
-- Stores can now operate fully offline for up to 24 hours
-
-## Lessons Learned
-
-1. Native code (Rust) makes a massive difference for data-intensive operations
-2. Delta sync requires careful versioning - timestamp-based approaches have edge cases
-3. Retail environments have unreliable networks - offline-first is not optional
+- For work this heavy on data, going native made a huge difference.
+- Don't trust timestamps for delta sync. They have edge cases, so version your records properly.
+- Shop internet is bad. Build for offline first.
