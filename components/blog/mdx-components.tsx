@@ -1,9 +1,8 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useState, isValidElement, ReactNode } from "react";
-import { Check, Copy, Link as LinkIcon } from "lucide-react";
+import { isValidElement, type ReactNode } from "react";
+import { Link as LinkIcon } from "lucide-react";
+import { CopyButton } from "./CopyButton";
 import { Mermaid } from "./Mermaid";
 
 // Extract plain text from nested React children (handles rehype-pretty-code's span structure)
@@ -22,28 +21,6 @@ function extractTextContent(node: ReactNode): string {
   }
 
   return "";
-}
-
-// Copy button for code blocks
-function CopyButton({ code }: { code: string }) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    await navigator.clipboard.writeText(code);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  return (
-    <button
-      type="button"
-      onClick={handleCopy}
-      className="absolute top-3 right-3 p-2 bg-card rounded-xl hover:bg-highlight"
-      aria-label={copied ? "Copied" : "Copy code"}
-    >
-      {copied ? <Check size={16} /> : <Copy size={16} />}
-    </button>
-  );
 }
 
 // Heading with anchor link

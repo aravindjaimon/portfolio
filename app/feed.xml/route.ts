@@ -25,7 +25,7 @@ export async function GET() {
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${baseUrl}/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
-      <url>${baseUrl}/icon.png</url>
+      <url>${baseUrl}/icon</url>
       <title>Aravind Jaimon - Blog</title>
       <link>${baseUrl}/blog</link>
     </image>

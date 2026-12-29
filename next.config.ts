@@ -20,7 +20,15 @@ const nextConfig: NextConfig = {
   // No webpack config needed - Velite runs via programmatic API above
   // Browsers and link unfurlers still request /favicon.ico; serve the generated icon there
   async rewrites() {
-    return [{ source: "/favicon.ico", destination: "/icon" }];
+    return [
+      { source: "/favicon.ico", destination: "/icon" },
+      // A literal percent is not a published slug. Next 16.1 re-decodes it
+      // before the page runs and would otherwise return 500 instead of 404.
+      {
+        source: "/:section(blog|projects)/:path(.*%25.*)",
+        destination: "/404",
+      },
+    ];
   },
   async headers() {
     return [
