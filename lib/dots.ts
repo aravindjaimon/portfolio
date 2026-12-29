@@ -71,7 +71,7 @@ function merge(cols: number, total: number, left: number): Shape {
   };
 }
 
-/** Thirty tickets, of which the bottom row is left. */
+/** Illustrate the pilot’s 80% decrease with 30 dots, six remaining. */
 function tickets(): Shape {
   const make = (first: number, hot: number) =>
     indexes.map((i) => {
@@ -182,20 +182,26 @@ interface ProjectDiagram {
   narrow?: ShapeName;
   /** What the switch says for each state. Left out when there is only one state. */
   labels?: [before: string, after: string];
+  caption?: string;
+  comparison?: string;
 }
 
-/**
- * One diagram per `glyph` key in content/projects/*.mdx. There are no captions:
- * if a picture needs one, change the picture or the labels.
- */
+/** One diagram per glyph in the case studies. */
 export const projectDiagrams: Record<string, ProjectDiagram> = {
   ledger: { shape: "traffic", labels: ["1,000 a minute", "10,000 a minute"] },
   terminal: {
     shape: "syncWide",
     narrow: "syncNarrow",
-    labels: ["5 minutes", "10 seconds"],
+    labels: [">5 min", "<10 sec"],
+    comparison: "Compare checkout sync times",
   },
-  brain: { shape: "tickets", labels: ["Without it", "With it"] },
+  brain: {
+    shape: "tickets",
+    labels: ["Before", "After"],
+    comparison: "Compare pilot support ticket volume",
+    caption:
+      "Support tickets fell by 80% for pilot customers. The filled dots illustrate the change from 30 to 6 on a relative scale. They don’t represent actual ticket counts.",
+  },
   joystick: { shape: "load", labels: ["4 seconds", "Under 2"] },
   cube: { shape: "shared" },
   book: { shape: "schools" },

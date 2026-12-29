@@ -1,6 +1,6 @@
 ---
 id: 6
-title: Educational Management Platform
+title: School management platform
 subtitle: Multi-Tenant Institution System
 industry: EdTech
 role: Lead Software Engineer
@@ -30,36 +30,20 @@ stack:
   - Tailwind CSS
 timeline: 12 months
 teamSize: 4 engineers
-headline: "Every school sees only its own."
+headline: "How do you keep each school’s records separate?"
 summary: >-
-  Enrolment, attendance, grades and messages to parents, for schools and colleges in several African countries. It works offline too, because the connection isn't always there.
+  We built enrolment, attendance and grading tools for schools and colleges across several African countries. Teachers could keep working offline.
 glyph: book
 ---
 
-## What was wrong
+## Where a school’s data boundary belongs
 
-No two schools run the same way, so one fixed set of screens was never going to work. Privacy laws change from country to country, which meant each school's data had to be properly separate. The internet is unreliable in a lot of the places it's used. And some administrators were very comfortable with computers while others weren't.
+I led a team of four building a platform for schools and colleges. The same teacher might need to take attendance, enter grades and send a message home. Across schools, though, even the steps for enrolling a student varied.
 
-## What we built
+We gave schools control over their workflows and split enrolment, academics, finance and communications into separate parts of the app. That let us change how a school enrolled students without having to redesign how it recorded grades.
 
-I was the lead engineer on a team of four. Enrolment, academics, finance and communication are separate parts with clear lines between them. The database itself decides who can see which rows, so one school can't reach another's data even if the app has a bug.
+## Keeping permissions close to the data
 
-Schools can set up their own workflows. It's a web app that keeps working offline.
+A filter on a class list only covers that screen. We needed the same restrictions to apply when a staff member opened a student record or looked up a parent’s contact details. We used Hasura’s row-level permissions to limit which records each user could access.
 
-## The choices I'd defend
-
-**Hasura, not a GraphQL server we wrote ourselves.** Permissions down to the row, and far less backend code to write.
-
-**Domain-driven design.** It sounds heavy, but enrolment, academics, finance and communication really are different jobs.
-
-**Ant Design.** It isn't the most exciting library. It cut the time we spent on UI by 40%.
-
-## How it turned out
-
-Schools in several countries are on it, with thousands of students and staff. No data has leaked between schools, and it holds up on slow connections.
-
-## What I took away
-
-- If several customers share one system, check the security from the start.
-- Domain-driven design is worth it when the domain really is complicated.
-- Building for slow internet changes what you allow yourself to ship.
+Connectivity shaped the product too. A teacher still needs to take attendance when the network is down, so we built offline support into the web app.

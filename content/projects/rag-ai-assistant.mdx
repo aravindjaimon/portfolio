@@ -1,6 +1,6 @@
 ---
 id: 2
-title: RAG-Powered AI Assistant
+title: Document search assistant
 subtitle: Context-Aware AI Chat Platform
 industry: AI/SaaS
 role: Full Stack Engineer
@@ -31,37 +31,21 @@ stack:
   - Gemini
 timeline: 4 months
 teamSize: 2 engineers
-headline: "A chatbot that reads the docs first."
+headline: "Finding the right paragraph before answering a question"
 summary: >-
-  Generic chatbots kept getting specific questions wrong, so this one looks things up in the company's own documents before it answers. Two of us built it in four months. The pilot customers ended up with 80% fewer support tickets.
+  A colleague and I built a support widget that searches a company’s own documents for an answer. We made it possible to switch between OpenAI and Gemini.
 featured: true
 glyph: brain
 ---
 
-## What was wrong
+## Who gets to correct an answer?
 
-Generic chatbots couldn't answer questions about one particular business accurately. The tools that could do better were hard to set up, and there was no easy way to switch AI provider when the cost or the quality changed.
+The people who knew a customer’s business best were usually on the support team. We built an admin panel so they could update the documents the assistant searched without waiting for a developer.
 
-## What we built
+We split each document into overlapping passages. The overlap mattered when a sentence at the start of one passage only made sense with the paragraph before it. We stored embeddings in Postgres using pgvector. At the size of our pilot, finding a relevant passage took under 200 milliseconds.
 
-You give it your documents. It splits them into overlapping chunks, so a sentence doesn't lose its context, and stores them so they can be searched by meaning. When someone asks a question, it finds the right passages first and answers from those.
+## The wait after search
 
-It works with both OpenAI and Gemini, and you can swap between them. The widget goes on a site with one script tag and lives in its own Shadow DOM, so it can't mess up the page's styles.
+The model still needed time to write the reply. We used server-sent events so people could start reading as the answer came in. The widget lived in its own Shadow DOM, which kept the host site’s styles from changing the chat layout.
 
-## The choices I'd defend
-
-**pgvector, not a separate vector database.** We already had Postgres. At our size it was fast enough, and it was one less thing to run.
-
-**Server-sent events for streaming.** The answer only travels one way, so WebSockets were more than we needed.
-
-**A proper admin panel.** The people who know the answers usually aren't developers. They needed to update the documents without asking us.
-
-## How it turned out
-
-Support tickets fell by 80% for the pilot customers. Finding the right passage takes under 200ms. Sending the simple questions to a cheaper model cut costs by 40%.
-
-## What I took away
-
-- Chunk size matters more than you'd think, and the only way to get it right is to try things.
-- The prompt matters as much as the search does.
-- Nobody will sit and watch a spinner in a chat window. Stream the answer.
+Supporting both OpenAI and Gemini let us try a different model without asking customers to update their embed. When an answer missed the mark, the first thing I wanted to see was the passage we’d given the model.

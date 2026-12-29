@@ -11,6 +11,8 @@ interface DotFigureProps {
   /** Names for the two states. Adds the switch. */
   labels?: [before: string, after: string];
   className?: string;
+  comparison?: string;
+  caption?: string;
 }
 
 /** How long "before" stays on screen before the change plays by itself. */
@@ -56,6 +58,8 @@ export function DotFigure({
   shape,
   narrow,
   labels,
+  caption,
+  comparison = "Compare",
   className = "",
 }: DotFigureProps) {
   const ref = useRef<HTMLElement>(null);
@@ -104,7 +108,7 @@ export function DotFigure({
       />
       {narrow && <DotSvg name={narrow} state={state} className="md:hidden" />}
       {labels && (
-        <div className="switch" role="group" aria-label="Compare">
+        <div className="switch" role="group" aria-label={comparison}>
           {(["before", "after"] as const).map((s, i) => (
             <button
               key={s}
@@ -117,6 +121,7 @@ export function DotFigure({
           ))}
         </div>
       )}
+      {caption && <figcaption className="mt-4 text-base">{caption}</figcaption>}
     </figure>
   );
 }

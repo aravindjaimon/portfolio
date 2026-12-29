@@ -58,7 +58,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   }
 
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
-  const { shape, narrow, labels } = projectDiagrams[project.glyph];
+  const diagram = projectDiagrams[project.glyph];
   const facts = [
     ["Industry", project.industry],
     ["My role", project.role],
@@ -68,14 +68,14 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
   return (
     <main id="main-content" className="case">
-      <div className={narrow ? "case-top" : "case-top case-split"}>
+      <div className={diagram.narrow ? "case-top" : "case-top case-split"}>
         <header>
           <p className="muted text-lg font-semibold">{project.title}</p>
           <h1 className="display">{project.headline}</h1>
           <p className="lead">{project.summary}</p>
         </header>
 
-        <DotFigure shape={shape} narrow={narrow} labels={labels} />
+        <DotFigure {...diagram} />
       </div>
 
       <dl className="case-facts">

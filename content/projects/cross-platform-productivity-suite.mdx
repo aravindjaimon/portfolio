@@ -1,6 +1,6 @@
 ---
 id: 4
-title: Cross-Platform Productivity Suite
+title: Virtual office
 subtitle: Virtual Workspace & Collaboration Platform
 industry: Enterprise SaaS
 role: Lead Developer
@@ -31,36 +31,20 @@ stack:
   - Fluent UI
 timeline: 10 months
 teamSize: 5 engineers
-headline: "Meetings in actual 3D rooms."
+headline: "A seat at the table, even in a browser"
 summary: >-
-  A virtual office for remote teams: video calls, whiteboards and 3D meeting rooms. It runs in the browser and on Mac, Windows and Linux, and 85% of the code is shared.
+  I led development on a virtual office where you can hear who’s sitting next to you. We shared React components across the browser and three desktop apps.
 glyph: cube
 ---
 
-## What was wrong
+## Can you hear where someone is sitting?
 
-Remote teams were juggling five or more tools to get through a day: Zoom, Miro, Slack and so on. Meetings felt flat. And the apps behaved differently depending on which computer you had.
+In our virtual office, you could walk into a meeting room and hear a colleague’s voice coming from their seat. We used Three.js for the room and Agora for calls. That let us build our own meeting layout without running the video infrastructure ourselves.
 
-## What we built
+I led a team of five. We had one workspace to build and four places it needed to run. Keeping the React components in an Nx monorepo let us use the same meeting controls in a browser and in Electron on macOS, Windows and Linux.
 
-There were five of us and I was lead developer. Everything lives in one repo, and the web app and the Electron app share the same React components.
+## Sharing a whiteboard
 
-The meeting rooms are built in Three.js, and the sound is positional, so you hear people from where they're sitting. Video runs on Agora with our own layout on top. The whiteboard uses Konva and CRDTs, so several people can draw at once without overwriting each other.
+The interesting question on the whiteboard was what should happen when two people drew at the same time. We used Konva for drawing and CRDTs to merge edits so one person’s stroke wouldn’t erase another’s.
 
-## The choices I'd defend
-
-**One Nx monorepo.** It's how we got to 85% shared code while still tuning each platform where it mattered.
-
-**Three.js, not Unity.** It loads faster and it gets along with React.
-
-**Agora, not our own WebRTC servers.** The quality is consistent around the world, and we didn't have to run any of it.
-
-## How it turned out
-
-Four platforms with 85% of the code in common. It loads 25% faster than the Electron apps we compared it with, and people in our user studies said they felt more involved in the spatial audio meetings.
-
-## What I took away
-
-- Monorepos need real work on tooling up front. It pays off later.
-- 3D on the web gets slow fast. Be ruthless about detail on anything far away.
-- If people edit together, decide how conflicts work on day one.
+That’s where sharing code really helped. A browser user and a desktop user could be looking at the same board, and we only had to implement the drawing behaviour once.

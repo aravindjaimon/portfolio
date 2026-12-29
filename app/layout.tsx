@@ -29,9 +29,8 @@ const { baseUrl } = siteConfig;
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
-  title: "Aravind Jaimon | Lead Software Engineer",
-  description:
-    "I was engineer number one at RaftLabs. Now there are thirty of us, and more than a million people have used things I built.",
+  title: "Aravind Jaimon | Senior Software Engineer",
+  description: personalInfo.tagline,
   keywords: [
     "Aravind Jaimon",
     "Software Engineer",
@@ -45,9 +44,8 @@ export const metadata: Metadata = {
   authors: [{ name: "Aravind Jaimon", url: baseUrl }],
   creator: "Aravind Jaimon",
   openGraph: {
-    title: "Aravind Jaimon | Lead Software Engineer",
-    description:
-      "I was engineer number one at RaftLabs. Now there are thirty of us, and more than a million people have used things I built.",
+    title: "Aravind Jaimon | Senior Software Engineer",
+    description: personalInfo.tagline,
     url: baseUrl,
     siteName: "Aravind Jaimon",
     locale: "en_US",
@@ -55,9 +53,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aravind Jaimon | Lead Software Engineer",
-    description:
-      "I was engineer number one at RaftLabs. Now there are thirty of us, and more than a million people have used things I built.",
+    title: "Aravind Jaimon | Senior Software Engineer",
+    description: personalInfo.tagline,
   },
   icons: {
     icon: [{ url: "/icon", sizes: "32x32", type: "image/png" }],
@@ -80,7 +77,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#eef2f5",
+  themeColor: "#faf9f3",
 };
 
 const jsonLd = {
@@ -88,7 +85,7 @@ const jsonLd = {
   "@type": "Person",
   name: "Aravind Jaimon",
   url: baseUrl,
-  jobTitle: "Lead Software Engineer",
+  jobTitle: "Senior Software Engineer",
   worksFor: {
     "@type": "Organization",
     name: "RaftLabs",
@@ -106,6 +103,35 @@ const jsonLd = {
   ],
 };
 
+// Install once for the document, including fragment traversals before hydration.
+// WebKit can restore the old scroll offset after a disclosure above the target
+// has expanded. Never toggle details or change the browser's history policy.
+const disclosureHistory = `
+  window.addEventListener("hashchange", (event) => {
+    const selector = "#work details[open] > :is(#skills, a[id])";
+    const target = document.querySelector(selector + ":target");
+    if (!target || event.newURL !== location.href) return;
+
+    // Chromium can leave focus on the previous fragment on Forward.
+    // Never take focus from a summary or another user-selected control.
+    const active = document.activeElement;
+    if (active !== target) {
+      if (!active?.matches(selector) || new URL(event.oldURL).hash !== "#" + active.id) return;
+      target.focus({ preventScroll: true });
+    }
+
+    // On small screens the list itself may be taller than the viewport.
+    // In that case keep at least its first group in view.
+    const rect = target.getBoundingClientRect();
+    const bottom = rect.height > innerHeight
+      ? target.firstElementChild.getBoundingClientRect().bottom
+      : rect.bottom;
+    if (rect.top < -1 || bottom > innerHeight + 1) {
+      target.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  });
+`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -117,6 +143,10 @@ export default function RootLayout({
       className={`${funnelDisplay.variable} ${funnelSans.variable} ${jetBrainsMono.variable}`}
     >
       <head>
+        <script
+          id="disclosure-history"
+          dangerouslySetInnerHTML={{ __html: disclosureHistory }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

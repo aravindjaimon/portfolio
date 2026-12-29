@@ -13,7 +13,7 @@ export const siteConfig = {
   name: "Aravind Jaimon",
 
   /** Default page title */
-  title: "Aravind Jaimon | Lead Software Engineer",
+  title: "Aravind Jaimon | Senior Software Engineer",
 
   /** Contact email */
   email: profile.email,

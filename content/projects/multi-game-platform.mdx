@@ -1,6 +1,6 @@
 ---
 id: 5
-title: Multi-Game Platform
+title: Mobile game catalogue
 subtitle: High-Performance Gaming Portal
 industry: Gaming
 role: Lead Software Engineer
@@ -30,34 +30,20 @@ stack:
   - Vercel
 timeline: 5 months
 teamSize: 3 engineers
-headline: "2,000 games, and a four-second wait."
+headline: "Why the first screen took four seconds to load"
 summary: >-
-  A gaming portal that took more than four seconds to load, on a site where most people are on their phones. Now it's under two.
+  I led a team of three working on a catalogue of 2,000 games. We changed how the site loads thumbnails and got the first page on screen in under two seconds.
 glyph: joystick
 ---
 
-## What was wrong
+## The cost of a thumbnail
 
-The portal has over 2,000 games, and the first page took more than four seconds to appear, mostly because of thumbnails nobody had optimised. Games made the page jump around as they loaded. About 60% of visitors were on phones, where the touch controls were poor, and promotions brought in more people than the site could handle.
+The catalogue had more than 2,000 games. On a phone, people waited over four seconds for the first page, then watched the tiles move around as images appeared. About six in ten visitors were on mobile.
 
-## What we built
+I led a team of three. We started with what someone could actually see on that first screen. We loaded thumbnails as people scrolled, with blurred previews holding their places in the grid. We also changed the game container to fit the screen and reworked the touch controls.
 
-I led a team of three. Catalogue pages are generated ahead of time and refreshed in the background with Next.js. Thumbnails load as you scroll, with a blurred version in place first. Games open in a container that fits the screen and has touch controls that work. Everything is cached close to the player on Vercel's CDN.
+## Getting ready for promotions
 
-## The choices I'd defend
+Promotions sent a lot of people to the same catalogue at once. We generated the pages ahead of time with Next.js, refreshed them in the background and cached them on Vercel’s CDN.
 
-**Static pages that refresh themselves (ISR).** Fast for visitors, and still up to date.
-
-**Vercel's network, not a CDN of our own.** Nothing to configure, and it clears its own cache.
-
-**Radix UI.** Plenty of people who play games have a disability. They should be able to use the menus.
-
-## How it turned out
-
-Load time went from four seconds to under two, and Core Web Vitals went green across the board. The site copes with three times as many people at once. After we fixed the touch controls, 35% fewer mobile visitors left straight away.
-
-## What I took away
-
-- Look at the images first. It's nearly always the images.
-- ISR is great until you have to work out when to clear the cache.
-- Designing for phones means rethinking how things work, not just how they fit.
+The first page came in under two seconds. That was one part of the experience we could measure easily. The other one was worth checking on a phone with a thumb over the controls. Could you comfortably play the game you’d just waited for?

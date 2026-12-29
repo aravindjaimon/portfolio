@@ -72,7 +72,11 @@ function createHeading(level: 1 | 2 | 3 | 4 | 5 | 6) {
         : undefined);
 
     return (
-      <Tag id={headingId} className={`group scroll-mt-24 ${sizes[level]}`}>
+      <Tag
+        id={headingId}
+        tabIndex={-1}
+        className={`group scroll-mt-24 ${sizes[level]}`}
+      >
         <a href={`#${headingId}`} className="inline-flex items-center gap-2">
           {children}
           <LinkIcon

@@ -1,6 +1,6 @@
 ---
 id: 1
-title: Enterprise Affiliate Platform
+title: Affiliate payments
 subtitle: High-Scale Affiliate Tracking System
 industry: iGaming
 role: Lead Software Engineer
@@ -31,39 +31,23 @@ stack:
   - Docker
 timeline: 8 months
 teamSize: 4 engineers
-headline: "It used to choke at 1,000 events a minute."
+headline: "What happens if the same referral arrives twice?"
 summary: >-
-  This one tracks who referred which player to a big iGaming company, and who gets paid for it. I led the four of us who rebuilt it. It takes 10,000 events a minute now without dropping any, and the numbers have to be right, because finance doesn't forgive.
+  I led a four-person team rebuilding an affiliate platform. I designed the payment flow so a retry couldn’t pay the same commission twice.
 featured: true
 glyph: ledger
 ---
 
-## What was wrong
+## A commission has to be explainable
 
-The old system topped out at 1,000 events a minute. Commissions were worked out by hand, so they were slow and people argued about them. Nobody could see how affiliates were doing in real time, and the tracking numbers didn't always match the payment numbers.
+Finance used to work out commissions by hand. When an affiliate questioned a payment, the referral numbers and payment records didn’t always agree. Even if we made the dashboard faster, someone would still have to sit down and reconcile those numbers.
 
-With millions of players and thousands of affiliates, small errors add up.
+I owned the architecture for the rebuild. I wanted us to be able to take a payment and trace it back to the events that earned it.
 
-## What we built
+## Designing for a second delivery
 
-I owned the architecture. Every event goes onto a queue (SQS) and gets picked up by a Lambda function. Reads and writes are kept apart, so they don't slow each other down. The dashboards update live through Hasura subscriptions.
+We put incoming events on an SQS queue and processed them with Lambda. That gave us room to absorb bursts of traffic. It also meant we had to account for a worker finishing a job and getting the same event again.
 
-The most important part is dull to look at. Every handler can safely receive the same event twice. If something retries, nobody gets paid twice.
+Every handler had to be safe to run twice. We kept a history of the events behind each commission so we could replay them when finance needed to check the books.
 
-## The choices I'd defend
-
-**Serverless, not Kubernetes.** The traffic comes in bursts. We didn't want to pay for servers that sit around between them.
-
-**Postgres with Hasura, not our own GraphQL server.** We got subscriptions for free and spent the time on the hard parts.
-
-**Event sourcing for anything involving money.** There's a full history of what happened, and we can replay it when the books need checking.
-
-## How it turned out
-
-It handles ten times the events it used to. Commissions went from taking hours to showing up in real time, attribution is 99.9% accurate, and we haven't lost data at peak.
-
-## What I took away
-
-- Sort out your dead-letter queue before you need it.
-- With money, every layer has to cope with duplicates, not just the first one.
-- "Real time" means different things to different people. Agree on a number early.
+We kept dashboard reads separate from writes and used Hasura subscriptions to show changes as they happened. The old system topped out at 1,000 events a minute. The rebuilt one handled 10,000. For me, the more interesting test was still what happened when the same event arrived twice.

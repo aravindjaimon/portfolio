@@ -2,8 +2,7 @@ import { ImageResponse } from "next/og";
 import { personalInfo } from "@/lib/data";
 import { archivoFonts } from "./fonts/archivo";
 
-export const alt =
-  "Aravind Jaimon, lead software engineer. I was engineer number one.";
+export const alt = "Aravind Jaimon, Senior Software Engineer at RaftLabs.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -18,8 +17,8 @@ export default async function Image() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: 64,
-        background: "#EEF2F5",
-        color: "#10151B",
+        background: "#faf9f3",
+        color: "#18392f",
         fontFamily: "Archivo Black",
         position: "relative",
       }}
@@ -32,10 +31,12 @@ export default async function Image() {
           width: 560,
           height: 560,
           borderRadius: "50%",
-          background: "#FF6229",
+          background: "#ff995e",
         }}
       />
-      <div style={{ display: "flex", fontSize: 34 }}>Aravind Jaimon</div>
+      <div style={{ display: "flex", fontSize: 34 }}>
+        Full-stack TypeScript · Kerala, India
+      </div>
       <div
         style={{
           display: "flex",
@@ -45,7 +46,7 @@ export default async function Image() {
           letterSpacing: -5,
         }}
       >
-        {personalInfo.headline}
+        {personalInfo.name}
       </div>
       <div style={{ display: "flex", fontSize: 34 }}>
         {`${personalInfo.title}, RaftLabs`}
