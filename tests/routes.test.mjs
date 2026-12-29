@@ -27,7 +27,7 @@ test(
     const page = await browser.newPage({
       viewport: {
         width: Number(process.env.PORTFOLIO_WIDTH || 1280),
-        height: 844,
+        height: process.env.PORTFOLIO_WIDTH === "320" ? 640 : 844,
       },
       serviceWorkers: "block",
       reducedMotion: "reduce",
@@ -87,6 +87,11 @@ test(
     const navigated = new Set();
     async function check(path) {
       await page.locator("main h1").first().waitFor();
+      if (headings.has(path))
+        await page.waitForFunction(
+          (title) => document.querySelector("main h1")?.innerText === title,
+          headings.get(path)
+        );
       if (projects.includes(path) || path === post)
         await page.locator("main article h2").first().waitFor();
       if (path === post) {
@@ -154,6 +159,97 @@ test(
         navigated.size +
         " pages in the same document."
     );
+
+    async function traverse(direction, path, hash = "") {
+      await page[direction]();
+      await page.waitForURL(origin + path + hash);
+      await check(path);
+      assert.ok(
+        await doc.evaluate((d) => d === document),
+        "History reloaded the page"
+      );
+    }
+
+    async function inView(id, returnTag) {
+      await page.waitForFunction(
+        ({ id, returnTag }) => {
+          // Back may restore the scroll offset at departure (the article header)
+          // or follow the fragment. Both must show the correct article.
+          if (returnTag) {
+            const tag = document.querySelector(
+              'main header a[href="' + returnTag + '"]'
+            );
+            const box = tag?.getBoundingClientRect();
+            if (box && box.height && box.top >= 0 && box.bottom <= innerHeight)
+              return true;
+          }
+          const target = document.getElementById(id);
+          if (!target || (!returnTag && document.activeElement !== target))
+            return false;
+          const rect = target.getBoundingClientRect();
+          return rect.height > 0 && rect.top >= 0 && rect.top < innerHeight;
+        },
+        { id, returnTag }
+      );
+    }
+
+    // A fragment entry must restore the article, even after visiting a tag.
+    for (const [id, tag, toc] of [
+      ["what-was-going-wrong", "/blog/tag/cli", true],
+      ["the-80%-rule", "/blog/tag/developer%20experience", false],
+    ]) {
+      const hash = "#" + encodeURIComponent(id);
+      const toggle = page.getByRole("button", { name: "Table of Contents" });
+      if (toc && (await toggle.isVisible())) await toggle.click();
+      await page
+        .locator(
+          (toc ? "nav" : "main article") + ' a[href="' + hash + '"]:visible'
+        )
+        .first()
+        .click();
+      await page.waitForURL(origin + post + hash);
+      await inView(id);
+      await click(tag);
+      await traverse("goBack", post, hash);
+      await inView(id, tag);
+      await traverse("goForward", tag);
+      await traverse("goBack", post, hash);
+      await inView(id, tag);
+    }
+
+    const summary = page.locator("#others-title");
+    const expanded = () => summary.evaluate((el) => el.parentElement.open);
+    for (const slug of [
+      "rag-ai-assistant",
+      "educational-management-platform",
+    ]) {
+      await click("/");
+      assert.equal(
+        await expanded(),
+        false,
+        "Fresh visit inherited disclosure state"
+      );
+      const skills = page.locator("#work details.skills");
+      assert.equal(await skills.evaluate((el) => el.open), false);
+      const showSkills = slug === "educational-management-platform";
+      if (showSkills) await skills.locator("summary").click();
+      await summary.click();
+      const project = "/projects/" + slug;
+      await click(project);
+      for (let trip = 0; trip < 2; trip++) {
+        if (trip) await traverse("goForward", project);
+        await traverse("goBack", "/");
+        assert.equal(await expanded(), true);
+        assert.equal(await skills.evaluate((el) => el.open), showSkills);
+        await inView("work-" + slug);
+      }
+      await summary.click();
+      assert.equal(await expanded(), false);
+      await click("/blog");
+      await traverse("goBack", "/");
+      assert.equal(await expanded(), false, "Manual close was undone");
+      await traverse("goForward", "/blog");
+    }
   }
 );
 
@@ -209,9 +305,9 @@ test(
       "/no-such-page",
       "/projects/no-such-project",
       "/blog/no-such-post",
-      "/projects/100%25",
-      "/blog/100%25",
-      "/blog/tag/100%25",
+      ...["/projects/", "/blog/", "/blog/tag/"].flatMap((prefix) =>
+        ["%", "a%xy", "%A", "100%25", "a%2525"].map((slug) => prefix + slug)
+      ),
     ])
       await request(path, 404);
   }

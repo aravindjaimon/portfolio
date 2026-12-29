@@ -54,14 +54,17 @@ function createHeading(level: 1 | 2 | 3 | 4 | 5 | 6) {
         tabIndex={-1}
         className={`group scroll-mt-24 ${sizes[level]}`}
       >
-        <a href={`#${headingId}`} className="inline-flex items-center gap-2">
+        <Link
+          href={`#${encodeURIComponent(headingId || "")}`}
+          className="inline-flex items-center gap-2"
+        >
           {children}
           <LinkIcon
             size={level <= 2 ? 20 : 16}
             className="opacity-0 group-hover:opacity-100 transition-opacity shrink-0"
             aria-hidden
           />
-        </a>
+        </Link>
       </Tag>
     );
   };

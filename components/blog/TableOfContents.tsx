@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useId, useMemo } from "react";
 import { flushSync } from "react-dom";
 import { List, ChevronDown, ChevronUp } from "lucide-react";
@@ -74,7 +75,7 @@ export function TableOfContents({ items, variant }: TableOfContentsProps) {
                 paddingLeft: `${(item.level - 2) * INDENT_PER_LEVEL}px`,
               }}
             >
-              <a
+              <Link
                 href={`#${encodeURIComponent(item.id)}`}
                 onClick={collapse}
                 className={`block py-1 text-sm transition-colors ${
@@ -84,7 +85,7 @@ export function TableOfContents({ items, variant }: TableOfContentsProps) {
                 }`}
               >
                 {item.text}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -110,7 +111,7 @@ export function TableOfContents({ items, variant }: TableOfContentsProps) {
                     paddingLeft: `${(item.level - 2) * INDENT_PER_LEVEL}px`,
                   }}
                 >
-                  <a
+                  <Link
                     href={`#${encodeURIComponent(item.id)}`}
                     className={`block py-1.5 text-sm transition-colors border-l-2 pl-3 -ml-px ${
                       activeId === item.id
@@ -119,7 +120,7 @@ export function TableOfContents({ items, variant }: TableOfContentsProps) {
                     }`}
                   >
                     {item.text}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

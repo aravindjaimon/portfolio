@@ -22,10 +22,11 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       { source: "/favicon.ico", destination: "/icon" },
-      // A literal percent is not a published slug. Next 16.1 re-decodes it
+      // Reject malformed escapes and literal percent signs. Next 16.1 decodes them
       // before the page runs and would otherwise return 500 instead of 404.
       {
-        source: "/:section(blog|projects)/:path(.*%25.*)",
+        source:
+          "/:section(blog|projects)/:path(.*%(?:25|(?![a-fA-F0-9]{2})).*)",
         destination: "/404",
       },
     ];

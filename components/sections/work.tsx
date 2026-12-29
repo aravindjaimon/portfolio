@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { skillGroups, type Project } from "@/lib/data";
+import WorkDisclosure from "./work-disclosure";
 import ReferralDemo from "./referral-demo";
 
 const Work = ({ projects }: { projects: Project[] }) => {
@@ -80,7 +81,7 @@ const Work = ({ projects }: { projects: Project[] }) => {
           />
         </Link>
       </article>
-      <details>
+      <WorkDisclosure name="projects">
         <summary id="others-title">
           More projects <ChevronDown size={19} />
         </summary>
@@ -96,8 +97,8 @@ const Work = ({ projects }: { projects: Project[] }) => {
               <span>{p.summary}</span>
             </Link>
           ))}
-      </details>
-      <details className="skills">
+      </WorkDisclosure>
+      <WorkDisclosure name="skills" className="skills">
         <summary>
           What I work with <ChevronDown size={19} />
         </summary>
@@ -110,7 +111,7 @@ const Work = ({ projects }: { projects: Project[] }) => {
             </div>
           ))}
         </dl>
-      </details>
+      </WorkDisclosure>
     </section>
   );
 };
