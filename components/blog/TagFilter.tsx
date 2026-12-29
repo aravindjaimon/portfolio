@@ -22,7 +22,7 @@ export function TagFilter({ tags, selectedTag, onTagSelect }: TagFilterProps) {
         type="button"
         aria-pressed={selectedTag === null}
         onClick={() => onTagSelect(null)}
-        className={`chip shrink-0 ${
+        className={`shrink-0 rounded-full px-4 py-2 font-semibold ${
           selectedTag === null
             ? "bg-foreground text-background"
             : "bg-card hover:bg-highlight"
@@ -36,7 +36,7 @@ export function TagFilter({ tags, selectedTag, onTagSelect }: TagFilterProps) {
           aria-pressed={selectedTag === tag}
           key={tag}
           onClick={() => handleTagClick(tag)}
-          className={`chip shrink-0 ${
+          className={`shrink-0 rounded-full px-4 py-2 font-semibold ${
             selectedTag === tag
               ? "bg-foreground text-background"
               : "bg-card hover:bg-highlight"

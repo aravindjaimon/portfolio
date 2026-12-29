@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import { Funnel_Display, Funnel_Sans, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { siteConfig } from "@/lib/config";
 import { personalInfo } from "@/lib/data";
@@ -7,10 +7,15 @@ import Header from "@/components/sections/header";
 import Footer from "@/components/sections/footer";
 import "./globals.css";
 
-const archivo = Archivo({
+const funnelDisplay = Funnel_Display({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  variable: "--font-funnel-display",
+  display: "swap",
+});
+
+const funnelSans = Funnel_Sans({
+  subsets: ["latin"],
+  variable: "--font-funnel-sans",
   display: "swap",
 });
 
@@ -26,7 +31,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: "Aravind Jaimon | Lead Software Engineer",
   description:
-    "First engineering hire → 30+ engineer team. Building systems for millions. Portfolio of full-stack projects and technical leadership.",
+    "I was engineer number one at RaftLabs. Now there are thirty of us, and more than a million people have used things I built.",
   keywords: [
     "Aravind Jaimon",
     "Software Engineer",
@@ -42,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Aravind Jaimon | Lead Software Engineer",
     description:
-      "First engineering hire → 30+ engineer team. Building systems for millions. Portfolio showcasing high-impact projects and technical leadership.",
+      "I was engineer number one at RaftLabs. Now there are thirty of us, and more than a million people have used things I built.",
     url: baseUrl,
     siteName: "Aravind Jaimon",
     locale: "en_US",
@@ -52,7 +57,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Aravind Jaimon | Lead Software Engineer",
     description:
-      "First engineering hire → 30+ engineer team. Building systems for millions.",
+      "I was engineer number one at RaftLabs. Now there are thirty of us, and more than a million people have used things I built.",
   },
   icons: {
     icon: [{ url: "/icon", sizes: "32x32", type: "image/png" }],
@@ -75,7 +80,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f3f0e8",
+  themeColor: "#eef2f5",
 };
 
 const jsonLd = {
@@ -107,17 +112,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${funnelDisplay.variable} ${funnelSans.variable} ${jetBrainsMono.variable}`}
+    >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${archivo.variable} ${jetBrainsMono.variable}`}>
+      <body>
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:bg-highlight focus:border-2 focus:font-bold"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:bg-foreground focus:text-background focus:rounded-full"
         >
           Skip to content
         </a>

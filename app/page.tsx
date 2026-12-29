@@ -1,40 +1,40 @@
-import Hero from "@/components/sections/hero";
-import Ticker from "@/components/sections/ticker";
-import Story from "@/components/sections/story";
-import Skills from "@/components/sections/skills";
-import Projects from "@/components/sections/projects";
-import Experience from "@/components/sections/experience";
-import Education from "@/components/sections/education";
+import { DotField } from "@/components/dots/dot-field";
+import Opening from "@/components/sections/opening";
+import Team from "@/components/sections/team";
+import Work from "@/components/sections/work";
+import RaftStack from "@/components/sections/raftstack";
+import Tools from "@/components/sections/tools";
+import Career from "@/components/sections/career";
+import Recognition from "@/components/sections/recognition";
 import Contact from "@/components/sections/contact";
 import {
   achievements,
   certifications,
   education,
   experience,
-  impactMetrics,
   personalInfo,
   projects,
   skillGroups,
-  storyMilestones,
 } from "@/lib/data";
 
 export default function Home() {
-  const [teamGrowth, usersServed] = impactMetrics;
-
   return (
-    <main id="main-content">
-      <Hero profile={personalInfo} callouts={[teamGrowth, usersServed]} />
-      <Ticker metrics={impactMetrics} />
-      <Story milestones={storyMilestones} />
-      <Projects projects={projects} />
-      <Skills groups={skillGroups} />
-      <Experience experience={experience} />
-      <Education
-        education={education}
-        certifications={certifications}
-        achievements={achievements}
-      />
-      <Contact profile={personalInfo} />
-    </main>
+    <>
+      <DotField />
+      <main id="main-content" className="home">
+        <Opening profile={personalInfo} />
+        <Team />
+        <Work projects={projects} />
+        <RaftStack npm="https://www.npmjs.com/package/@raftlabs/raftstack" />
+        <Tools groups={skillGroups} />
+        <Career experience={experience} />
+        <Recognition
+          education={education}
+          certifications={certifications}
+          achievements={achievements}
+        />
+        <Contact profile={personalInfo} />
+      </main>
+    </>
   );
 }

@@ -31,52 +31,39 @@ stack:
   - Docker
 timeline: 8 months
 teamSize: 4 engineers
+headline: "It used to choke at 1,000 events a minute."
+summary: >-
+  This one tracks who referred which player to a big iGaming company, and who gets paid for it. I led the four of us who rebuilt it. It takes 10,000 events a minute now without dropping any, and the numbers have to be right, because finance doesn't forgive.
+featured: true
 glyph: ledger
 ---
 
-## Overview
+## What was wrong
 
-As Lead Software Engineer on a team of 4, I owned the architecture of an affiliate tracking platform for a major iGaming company. The system needed to handle millions of players, track complex referral chains, and calculate commissions with financial-grade accuracy.
+The old system topped out at 1,000 events a minute. Commissions were worked out by hand, so they were slow and people argued about them. Nobody could see how affiliates were doing in real time, and the tracking numbers didn't always match the payment numbers.
 
-## The Challenge
+With millions of players and thousands of affiliates, small errors add up.
 
-Build a distributed tracking system handling millions of players and thousands of affiliates with financial-grade accuracy.
+## What we built
 
-- Legacy system couldn't scale beyond 1000 events/minute
-- Manual commission calculations led to disputes and delays
-- No real-time visibility into affiliate performance
-- Data inconsistencies between tracking and payment systems
+I owned the architecture. Every event goes onto a queue (SQS) and gets picked up by a Lambda function. Reads and writes are kept apart, so they don't slow each other down. The dashboards update live through Hasura subscriptions.
 
-## Technical Approach
+The most important part is dull to look at. Every handler can safely receive the same event twice. If something retries, nobody gets paid twice.
 
-- Designed event-driven architecture using AWS Lambda and SQS for decoupled processing
-- Implemented CQRS pattern to separate read and write workloads
-- Built real-time dashboards using Hasura GraphQL subscriptions
-- Created idempotent event handlers to ensure exactly-once processing
+## The choices I'd defend
 
-## Key Decisions
+**Serverless, not Kubernetes.** The traffic comes in bursts. We didn't want to pay for servers that sit around between them.
 
-### Chose Serverless over Kubernetes
+**Postgres with Hasura, not our own GraphQL server.** We got subscriptions for free and spent the time on the hard parts.
 
-Auto-scaling requirements and cost optimization for bursty traffic patterns
+**Event sourcing for anything involving money.** There's a full history of what happened, and we can replay it when the books need checking.
 
-### PostgreSQL with Hasura over custom GraphQL
+## How it turned out
 
-Rapid development with built-in subscriptions while maintaining flexibility
+It handles ten times the events it used to. Commissions went from taking hours to showing up in real time, attribution is 99.9% accurate, and we haven't lost data at peak.
 
-### Event sourcing for financial transactions
+## What I took away
 
-Complete audit trail and ability to replay events for reconciliation
-
-## Results
-
-- 10x improvement in event processing capacity
-- Reduced commission calculation time from hours to real-time
-- 99.9% accuracy in tracking attribution
-- Zero data loss during peak traffic periods
-
-## Lessons Learned
-
-1. Event-driven architectures require robust dead-letter queue handling
-2. Financial systems need idempotency at every layer
-3. Real-time doesn't always mean instant - define acceptable latency
+- Sort out your dead-letter queue before you need it.
+- With money, every layer has to cope with duplicates, not just the first one.
+- "Real time" means different things to different people. Agree on a number early.

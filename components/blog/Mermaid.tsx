@@ -12,23 +12,23 @@ const mermaidConfig = {
   theme: "base",
   themeVariables: {
     primaryColor: "#FFFFFF",
-    primaryTextColor: "#111111",
-    primaryBorderColor: "#111111",
-    background: "#F3F0E8",
+    primaryTextColor: "#10151B",
+    primaryBorderColor: "#10151B",
+    background: "#EEF2F5",
     mainBkg: "#FFFFFF",
-    secondaryColor: "#F5E642",
-    tertiaryColor: "#F3F0E8",
-    textColor: "#111111",
-    lineColor: "#111111",
-    nodeBorder: "#111111",
-    clusterBkg: "#F3F0E8",
-    clusterBorder: "#111111",
+    secondaryColor: "#D3E1FA",
+    tertiaryColor: "#EEF2F5",
+    textColor: "#10151B",
+    lineColor: "#10151B",
+    nodeBorder: "#10151B",
+    clusterBkg: "#EEF2F5",
+    clusterBorder: "#10151B",
     actorBkg: "#FFFFFF",
-    actorBorder: "#111111",
-    signalColor: "#111111",
-    noteBkgColor: "#F5E642",
-    noteBorderColor: "#111111",
-    todayLineColor: "#2B2BFF",
+    actorBorder: "#10151B",
+    signalColor: "#10151B",
+    noteBkgColor: "#D3E1FA",
+    noteBorderColor: "#10151B",
+    todayLineColor: "#1F55C9",
   },
   fontFamily: "inherit",
   fontSize: 14,
@@ -103,8 +103,8 @@ export function Mermaid({ chart }: MermaidProps) {
 
   if (loading) {
     return (
-      <div className="my-6 p-4 bg-background border-2 flex items-center justify-center">
-        <div className="text-muted-foreground font-mono text-sm">
+      <div className="my-6 p-4 bg-card rounded-2xl flex items-center justify-center">
+        <div className="text-muted-foreground text-base">
           Loading diagram...
         </div>
       </div>
@@ -140,7 +140,7 @@ export function Mermaid({ chart }: MermaidProps) {
     <div className="my-6 overflow-x-auto">
       <div
         ref={containerRef}
-        className="mermaid-container flex justify-center p-4 bg-background border-2 [&_svg]:max-w-full"
+        className="mermaid-container flex justify-center p-4 bg-card rounded-2xl [&_svg]:max-w-full"
         dangerouslySetInnerHTML={{ __html: svg }}
       />
     </div>

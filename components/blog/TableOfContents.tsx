@@ -53,7 +53,7 @@ export function TableOfContents({ items, variant }: TableOfContentsProps) {
     <div className="mb-8">
       <button
         onClick={() => setIsExpanded(!isExpanded)}
-        className="w-full flex items-center justify-between px-4 py-3 bg-card border-2 text-foreground font-mono text-sm"
+        className="w-full flex items-center justify-between px-4 py-3 bg-card rounded-xl text-foreground text-base"
       >
         <span className="flex items-center gap-2">
           <List size={16} />
@@ -62,7 +62,7 @@ export function TableOfContents({ items, variant }: TableOfContentsProps) {
         {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
       </button>
       {isExpanded && (
-        <nav className="px-4 py-3 bg-card border-2 border-t-0">
+        <nav className="px-4 py-3 bg-card rounded-b-xl">
           <ul className="space-y-2">
             {items.map((item) => (
               <li
@@ -95,7 +95,7 @@ export function TableOfContents({ items, variant }: TableOfContentsProps) {
     <aside className="h-full">
       <div className="sticky top-24 space-y-6">
         <div className="card p-4">
-          <h4 className="flex items-center gap-2 text-foreground font-mono text-sm mb-4 pb-2 border-b-2">
+          <h4 className="flex items-center gap-2 text-foreground text-base mb-4 pb-2 border-b">
             <List size={16} />
             On this page
           </h4>

@@ -37,7 +37,7 @@ export function BlogSearch({
         value={query}
         onChange={handleChange}
         placeholder={placeholder}
-        className="card w-full pl-12 pr-12 py-4 placeholder:text-muted-foreground font-mono text-sm [&::-webkit-search-cancel-button]:hidden"
+        className="card w-full pl-12 pr-12 py-4 placeholder:text-muted-foreground text-base [&::-webkit-search-cancel-button]:hidden"
       />
       {query && (
         <button

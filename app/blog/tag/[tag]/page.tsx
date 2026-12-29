@@ -28,7 +28,7 @@ export async function generateMetadata({
 
   return {
     title: `Articles tagged "${decodedTag}" | Aravind Jaimon`,
-    description: `Browse ${posts.length} article${posts.length !== 1 ? "s" : ""} about ${decodedTag}. Technical insights and tutorials on software engineering.`,
+    description: `Browse ${posts.length} article${posts.length !== 1 ? "s" : ""} about ${decodedTag}.`,
     openGraph: {
       title: `Articles tagged "${decodedTag}"`,
       description: `Browse ${posts.length} article${posts.length !== 1 ? "s" : ""} about ${decodedTag}.`,
@@ -54,12 +54,9 @@ export default async function TagPage({ params }: TagPageProps) {
   return (
     <main id="main-content" className="min-h-screen">
       <header>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-32 md:pt-40 pb-12">
+        <div className="px-[var(--pad)] pt-32 md:pt-40 pb-12">
           <h1 className="display text-[clamp(2rem,10vw,7rem)] mb-6">
-            Tagged{" "}
-            <span className="inline-block max-w-full bg-highlight border-2 shadow-hard px-[0.1em]">
-              {properTag}
-            </span>
+            Tagged {properTag}
           </h1>
           <p className="text-muted-foreground text-lg font-mono">
             {posts.length} article{posts.length !== 1 ? "s" : ""}
@@ -67,7 +64,7 @@ export default async function TagPage({ params }: TagPageProps) {
         </div>
       </header>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div className="px-[var(--pad)] py-12 sm:py-16">
         {/* Posts Grid */}
         {posts.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -80,7 +77,7 @@ export default async function TagPage({ params }: TagPageProps) {
             <p className="text-muted-foreground font-mono">
               No articles found with this tag.
             </p>
-            <Link href="/blog" className="btn press bg-highlight mt-6">
+            <Link href="/blog" className="btn mt-6">
               View all articles
             </Link>
           </div>

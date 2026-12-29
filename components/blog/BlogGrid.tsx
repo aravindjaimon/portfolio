@@ -50,7 +50,7 @@ export function BlogGrid({ posts, featured, tags }: BlogGridProps) {
         <section className="mb-12" aria-labelledby="featured-title">
           <h2
             id="featured-title"
-            className="flex items-baseline gap-2 mb-6 font-mono text-xs uppercase tracking-[0.2em]"
+            className="flex items-baseline gap-2 mb-6 font-semibold"
           >
             Featured
           </h2>
@@ -67,17 +67,20 @@ export function BlogGrid({ posts, featured, tags }: BlogGridProps) {
       <section aria-labelledby="all-title">
         <h2
           id="all-title"
-          className="flex items-baseline gap-2 mb-6 font-mono text-xs uppercase tracking-[0.2em]"
+          className="flex items-baseline gap-2 mb-6 font-semibold"
         >
           {tag ? `Tagged: ${tag}` : query ? "Search results" : "All articles"}
           <span>({filtered.length})</span>
         </h2>
 
         {filtered.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div
+            className={`grid grid-cols-1 gap-8 ${posts.length > 1 ? "sm:grid-cols-2 lg:grid-cols-3" : ""}`}
+          >
             {filtered.map((post) => (
               <div key={post.slug}>
-                <BlogCard post={post} />
+                {/* A lone post gets the wide card instead of a third of a row */}
+                <BlogCard post={post} featured={posts.length === 1} />
               </div>
             ))}
           </div>
@@ -90,7 +93,7 @@ export function BlogGrid({ posts, featured, tags }: BlogGridProps) {
                 setQuery("");
                 setTag(null);
               }}
-              className="btn press bg-highlight mt-6"
+              className="btn mt-6"
             >
               Clear filters
             </button>
