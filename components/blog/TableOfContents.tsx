@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { HeadingLink } from "./HeadingLink";
 import { useState, useId, useMemo } from "react";
 import { flushSync } from "react-dom";
 import { List, ChevronDown, ChevronUp } from "lucide-react";
@@ -29,19 +29,6 @@ export function TableOfContents({ items, variant }: TableOfContentsProps) {
   const activeId = useScrollSpy(itemIds);
 
   const navId = useId();
-
-  // Keep the anchor mounted and collapse before the browser follows the fragment.
-  function collapse(event: React.MouseEvent<HTMLAnchorElement>) {
-    if (
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey ||
-      event.button !== 0
-    )
-      return;
-    flushSync(() => setIsExpanded(false));
-  }
 
   if (items.length === 0) return null;
 
@@ -75,9 +62,9 @@ export function TableOfContents({ items, variant }: TableOfContentsProps) {
                 paddingLeft: `${(item.level - 2) * INDENT_PER_LEVEL}px`,
               }}
             >
-              <Link
-                href={`#${encodeURIComponent(item.id)}`}
-                onClick={collapse}
+              <HeadingLink
+                headingId={item.id}
+                onNavigate={() => flushSync(() => setIsExpanded(false))}
                 className={`block py-1 text-sm transition-colors ${
                   activeId === item.id
                     ? "bg-highlight font-semibold"
@@ -85,7 +72,7 @@ export function TableOfContents({ items, variant }: TableOfContentsProps) {
                 }`}
               >
                 {item.text}
-              </Link>
+              </HeadingLink>
             </li>
           ))}
         </ul>
@@ -111,8 +98,8 @@ export function TableOfContents({ items, variant }: TableOfContentsProps) {
                     paddingLeft: `${(item.level - 2) * INDENT_PER_LEVEL}px`,
                   }}
                 >
-                  <Link
-                    href={`#${encodeURIComponent(item.id)}`}
+                  <HeadingLink
+                    headingId={item.id}
                     className={`block py-1.5 text-sm transition-colors border-l-2 pl-3 -ml-px ${
                       activeId === item.id
                         ? "border-primary bg-highlight font-semibold"
@@ -120,7 +107,7 @@ export function TableOfContents({ items, variant }: TableOfContentsProps) {
                     }`}
                   >
                     {item.text}
-                  </Link>
+                  </HeadingLink>
                 </li>
               ))}
             </ul>

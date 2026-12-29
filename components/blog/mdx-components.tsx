@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HeadingLink } from "./HeadingLink";
 import { isValidElement, type ReactNode } from "react";
 import { Link as LinkIcon } from "lucide-react";
 import { CopyButton } from "./CopyButton";
@@ -54,8 +55,8 @@ function createHeading(level: 1 | 2 | 3 | 4 | 5 | 6) {
         tabIndex={-1}
         className={`group scroll-mt-24 ${sizes[level]}`}
       >
-        <Link
-          href={`#${encodeURIComponent(headingId || "")}`}
+        <HeadingLink
+          headingId={headingId || ""}
           className="inline-flex items-center gap-2"
         >
           {children}
@@ -64,7 +65,7 @@ function createHeading(level: 1 | 2 | 3 | 4 | 5 | 6) {
             className="opacity-0 group-hover:opacity-100 transition-opacity shrink-0"
             aria-hidden
           />
-        </Link>
+        </HeadingLink>
       </Tag>
     );
   };

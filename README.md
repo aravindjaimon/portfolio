@@ -12,6 +12,8 @@ I’m a Senior Software Engineer in Kerala, India. I joined RaftLabs as an inter
 
 ## Run the portfolio locally
 
-Install dependencies with `pnpm install` and start Next.js with `pnpm dev`. Velite builds the profile and project pages from the files in [content](content).
+Use Node.js 26 LTS (see [.node-version](.node-version)) with npm 12.2.3 and pnpm 12.31.0. The multi-document lockfile requires pnpm 12.
+
+Install dependencies with `pnpm install --frozen-lockfile --ignore-scripts` and start Next.js with `pnpm dev`. Velite builds the profile and project pages from the files in [content](content).
 
 Run `pnpm lint`, `pnpm typecheck` and `pnpm build` to check a change.

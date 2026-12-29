@@ -14,20 +14,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: "20"
+          node-version-file: .node-version
+          package-manager-cache: false
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v3
-        with:
-          version: 9
+      - name: Set up pinned npm and pnpm locally
+        run: |
+          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-save --no-audit --no-fund \
+            "npm@$(node -p "require('./package.json').engines.npm")" \
+            "$(node -p "require('./package.json').packageManager")"
+          echo "$RUNNER_TEMP/tools/node_modules/.bin" >> "$GITHUB_PATH"
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Type check
         run: pnpm typecheck
