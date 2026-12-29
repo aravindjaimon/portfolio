@@ -40,15 +40,10 @@ function DotSvg({
       {shape.rings.map((d, i) => (
         <circle key={i} className="dot-ring" cx={d.x} cy={d.y} r={d.r - 0.3} />
       ))}
-      {/* Hidden while the canvas is drawing the same dots */}
       <g className="dot-fill">
-        {[...shape[state]]
-          .reverse()
-          .map((d, i) =>
-            d.r ? (
-              <circle key={i} cx={d.x} cy={d.y} r={d.r} fill={colour(d.hot)} />
-            ) : null
-          )}
+        {[...shape[state]].reverse().map((d, i) => (
+          <circle key={i} cx={d.x} cy={d.y} r={d.r} fill={colour(d.hot)} />
+        ))}
       </g>
     </svg>
   );
@@ -63,7 +58,7 @@ export function DotFigure({
   className = "",
 }: DotFigureProps) {
   const ref = useRef<HTMLElement>(null);
-  const [state, setState] = useState<State>("after");
+  const [state, setState] = useState<State>("before");
   const touched = useRef(false);
   const compare = Boolean(labels);
 
@@ -71,21 +66,23 @@ export function DotFigure({
   useEffect(() => {
     const el = ref.current;
     if (!compare || !el) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
     let timer: ReturnType<typeof setTimeout> | undefined;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (touched.current) return observer.disconnect();
-        if (entry.intersectionRatio >= 0.7) {
+        if (reduced.matches) {
+          setState("after");
+          observer.disconnect();
+        } else if (entry.intersectionRatio >= 0.4) {
           observer.disconnect();
           timer = setTimeout(() => {
             if (!touched.current) setState("after");
           }, HOLD_MS);
-        } else if (entry.boundingClientRect.top > innerHeight * 0.5) {
-          setState("before");
         }
       },
-      { threshold: [0, 0.7] }
+      { threshold: [0, 0.4] }
     );
     observer.observe(el);
     return () => {

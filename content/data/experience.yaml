@@ -3,26 +3,26 @@ items:
     role: Lead Software Engineer
     company: RaftLabs
     highlights:
-      - I look after technical strategy and review the architecture on client projects.
+      - I turn client conversations into prototypes, review architecture and coach the engineers who build the product.
       - I built RaftStack, and got the whole team working with AI tools without giving up on tests.
   - period: 2022 – 2024
     role: Senior Software Engineer
     company: RaftLabs
     highlights:
-      - I led teams of three to five, mostly on the affiliate platform and the retail app.
+      - I led teams of three to five engineers on affiliate payments and offline retail checkout.
       - The company was growing fast, so a lot of the job was mentoring.
   - period: 2020 – 2022
     role: Software Engineer
     company: RaftLabs
     highlights:
-      - First engineering hire. I picked the stack, set up the CI and shipped the first production systems on it.
+      - As the first engineering hire, I chose our stack, set up continuous integration and shipped our first production systems.
   - period: "2020"
     role: Full Stack Intern
     company: Techtonic
     highlights:
-      - React and Gatsby sites, and some 3D work in Three.js.
+      - I built websites with React and Gatsby and worked on 3D graphics in Three.js.
   - period: "2019"
     role: Python Developer Intern
     company: Vaultboard
     highlights:
-      - I taught Python to read CVs.
+      - I wrote Python code to extract information from CVs.

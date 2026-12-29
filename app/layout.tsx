@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Funnel_Display, Funnel_Sans, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { siteConfig } from "@/lib/config";
 import { personalInfo } from "@/lib/data";
@@ -7,29 +7,17 @@ import Header from "@/components/sections/header";
 import Footer from "@/components/sections/footer";
 import "./globals.css";
 
-const funnelDisplay = Funnel_Display({
-  subsets: ["latin"],
-  variable: "--font-funnel-display",
-  display: "swap",
-});
-
-const funnelSans = Funnel_Sans({
-  subsets: ["latin"],
-  variable: "--font-funnel-sans",
-  display: "swap",
-});
-
-const jetBrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
+const sans = localFont({
+  src: "./fonts/Geist-Variable.woff2",
+  weight: "100 900",
+  variable: "--geist-sans",
 });
 
 const { baseUrl } = siteConfig;
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
-  title: "Aravind Jaimon | Senior Software Engineer",
+  title: siteConfig.title,
   description: personalInfo.tagline,
   keywords: [
     "Aravind Jaimon",
@@ -39,12 +27,13 @@ export const metadata: Metadata = {
     "Node.js",
     "TypeScript",
     "Full Stack Developer",
-    "Technical Lead",
+    "Tech Lead",
+    "Forward Deployed Engineer",
   ],
   authors: [{ name: "Aravind Jaimon", url: baseUrl }],
   creator: "Aravind Jaimon",
   openGraph: {
-    title: "Aravind Jaimon | Senior Software Engineer",
+    title: siteConfig.title,
     description: personalInfo.tagline,
     url: baseUrl,
     siteName: "Aravind Jaimon",
@@ -53,11 +42,14 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aravind Jaimon | Senior Software Engineer",
+    title: siteConfig.title,
     description: personalInfo.tagline,
   },
   icons: {
-    icon: [{ url: "/icon", sizes: "32x32", type: "image/png" }],
+    icon: [
+      { url: "/icon", sizes: "32x32", type: "image/png" },
+      { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+    ],
     apple: [{ url: "/apple-icon", sizes: "180x180", type: "image/png" }],
   },
   robots: {
@@ -77,7 +69,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#faf9f3",
+  themeColor: "#ffffff",
 };
 
 const jsonLd = {
@@ -85,7 +77,9 @@ const jsonLd = {
   "@type": "Person",
   name: "Aravind Jaimon",
   url: baseUrl,
-  jobTitle: "Senior Software Engineer",
+  jobTitle: personalInfo.title,
+  description: personalInfo.tagline,
+  image: baseUrl + "/images/aravind.jpg",
   worksFor: {
     "@type": "Organization",
     name: "RaftLabs",
@@ -138,10 +132,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${funnelDisplay.variable} ${funnelSans.variable} ${jetBrainsMono.variable}`}
-    >
+    <html lang="en" data-scroll-behavior="smooth" className={sans.variable}>
       <head>
         <script
           id="disclosure-history"

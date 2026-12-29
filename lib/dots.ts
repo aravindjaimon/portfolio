@@ -4,10 +4,10 @@
  * SVG (no JS, reduced motion) and the scroll-driven canvas.
  */
 export const DOT_COUNT = 30;
-export const BLUE = [108, 157, 245] as const;
-export const ORANGE = [255, 98, 41] as const;
+export const BLUE = [137, 186, 233] as const;
+export const COBALT = [37, 79, 255] as const;
 
-/** x, y, radius, and colour from 0 (blue) to 1 (orange). Radius 0 hides a dot. */
+/** x, y, radius, and colour from 0 (blue) to 1 (cobalt). Radius 0 hides a dot. */
 export type Dot = { x: number; y: number; r: number; hot: number };
 
 export interface Shape {
@@ -210,4 +210,4 @@ export const projectDiagrams: Record<string, ProjectDiagram> = {
 export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 export const colour = (hot: number) =>
-  `rgb(${BLUE.map((c, i) => Math.round(mix(c, ORANGE[i], hot))).join(" ")})`;
+  `rgb(${BLUE.map((c, i) => Math.round(mix(c, COBALT[i], hot))).join(" ")})`;

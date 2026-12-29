@@ -1,3 +1,4 @@
+import { Brand } from "./header";
 import type { PersonalInfo } from "@/lib/data";
 
 const Footer = ({ profile }: { profile: PersonalInfo }) => {
@@ -10,7 +11,7 @@ const Footer = ({ profile }: { profile: PersonalInfo }) => {
 
   return (
     <footer className="site-footer">
-      <p>Aravind Jaimon, {profile.location}</p>
+      <Brand />
       <ul>
         {links.map(({ href, label }) => (
           <li key={label}>

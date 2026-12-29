@@ -1,21 +1,22 @@
+import { Mark } from "@/components/mark";
 import { ImageResponse } from "next/og";
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
-/** Home-screen icon: the orange dot on the page colour. */
-export default function AppleIcon() {
+export default function Icon() {
   return new ImageResponse(
     <div
       style={{
+        display: "flex",
         width: "100%",
         height: "100%",
-        display: "flex",
-        padding: 26,
-        background: "#EEF2F5",
+        alignItems: "center",
+        justifyContent: "center",
+        background: "#ffffff",
       }}
     >
-      <div style={{ flex: 1, borderRadius: "50%", background: "#FF6229" }} />
+      <Mark size={136} color="#254fff" />
     </div>,
     size
   );
